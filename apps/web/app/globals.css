@@ -3,50 +3,67 @@
 @source "../../../packages/ui/src";
 
 @theme {
-  --color-background: #131415;
-  --color-foreground: #F2F1ED;
-  --color-surface: #1A1B1D;
-  --color-surface-hover: #242628;
-  --color-surface-elevated: #2C2E30;
-  --color-muted: #8B8D90;
-  --color-muted-light: #A0A2A5;
-  --color-border: #2E3033;
-  --color-border-strong: #38393C;
-  --color-primary: #FA5089;
-  --color-primary-foreground: #FFFFFF;
-  --color-accent: #FA5089;
-  --color-accent-subtle: rgba(250, 80, 137, 0.12);
-  --color-rec: #EF4444;
-  --color-rec-subtle: rgba(239, 68, 68, 0.15);
-  --color-success: #10B981;
+  /* Premium studio theme: ivory page, near-black studio bands, one red record accent */
+  --color-background: #f5f3ef;
+  --color-foreground: #111113;
+  --color-surface: #ffffff;
+  --color-surface-hover: #f1efea;
+  --color-surface-elevated: #ffffff;
+  --color-surface-sunken: #eceae4;
+  --color-canvas: #0e0e10;
+  --color-muted: #5f5c57;
+  --color-muted-light: #4a4844;
+  --color-subtle: #8d8a84;
+  --color-soft: #2a2a2d;
+  --color-border: #e3dfd8;
+  --color-border-strong: #cfcac1;
+  --color-border-subtle: #ebe8e2;
+  --color-primary: #111113;
+  --color-primary-hover: #2b2b2f;
+  --color-primary-ink: #111113;
+  --color-primary-foreground: #f5f3ef;
+  --color-signal: #ff4a2b;
+  --color-accent: #ff4a2b;
+  --color-accent-subtle: rgba(255, 74, 43, 0.1);
+  --color-violet: #5b4bdb;
+  --color-violet-ink: #4a3bc4;
+  --color-lemon: #efe9db;
+  --color-ink: #0e0e10;
+  --color-paper: #f5f3ef;
+  --color-rec: #ff4a2b;
+  --color-rec-hover: #e33b1e;
+  --color-rec-subtle: rgba(255, 74, 43, 0.12);
+  --color-success: #1f7a4d;
+  --color-warning: #9a5b00;
 
-  --font-sans: var(--font-sans-grotesk), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-2xl: 20px;
+  --radius-3xl: 28px;
+
+  --font-sans: var(--font-geist), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-display: var(--font-geist), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-label: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
-:root {
-  --bg-primary: #131415;
-  --bg-surface: #1A1B1D;
-  --bg-elevated: #242628;
-  --text-primary: #F2F1ED;
-  --text-secondary: #8B8D90;
-  --border-subtle: #2E3033;
-  --border-medium: #38393C;
-  --accent-mux: #FA5089;
+
+html {
+  scroll-padding-top: 4.5rem;
 }
 
 body {
-  background-color: #131415;
-  color: #F2F1ED;
+  background-color: var(--color-background);
+  color: var(--color-foreground);
   font-family: var(--font-sans);
-  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  font-weight: 400;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
 ::selection {
-  background: #FA5089;
-  color: #FFFFFF;
+  background: var(--color-primary);
+  color: var(--color-primary-foreground);
 }
 
 /* Dark technical scrollbar */
@@ -56,16 +73,16 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: #131415;
+  background: var(--color-background);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #2E3033;
+  background: var(--color-border);
   border-radius: 2px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #38393C;
+  background: var(--color-border-strong);
 }
 
 /* Keyframe animations */
@@ -97,15 +114,58 @@ body {
   animation: grid-glow 8s ease-in-out infinite;
 }
 
-/* Technical grid background utility */
+/* Display lettering: compact ultrabold, normal tracking */
+.font-display {
+  font-weight: 500;
+  letter-spacing: -0.035em;
+}
+
+.font-label {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Low-contrast printed dot field */
 .tech-grid {
   background-size: 40px 40px;
-  background-image: 
-    linear-gradient(to right, rgba(46, 48, 51, 0.35) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(46, 48, 51, 0.35) 1px, transparent 1px);
+  background-image:
+    linear-gradient(to right, rgba(7, 6, 7, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(7, 6, 7, 0.06) 1px, transparent 1px);
 }
 
 .tech-dots {
   background-size: 24px 24px;
-  background-image: radial-gradient(circle, rgba(139, 141, 144, 0.2) 1px, transparent 1px);
+  background-image: radial-gradient(circle, rgba(7, 6, 7, 0.12) 1px, transparent 1px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-rec-pulse,
+  .animate-grid-glow {
+    animation: none;
+  }
+}
+
+/* Technical dark panel: re-scopes the tokens so video stages keep a charcoal look inside the light page */
+.theme-dark {
+  --color-background: #0e0e10;
+  --color-foreground: #f5f3ef;
+  --color-surface: #17171a;
+  --color-surface-hover: #202024;
+  --color-surface-elevated: #26262b;
+  --color-surface-sunken: #131316;
+  --color-muted: #a19e98;
+  --color-muted-light: #c2bfb9;
+  --color-subtle: #75726d;
+  --color-soft: #e6e3dd;
+  --color-border: #2a2a2f;
+  --color-border-strong: #3a3a40;
+  --color-border-subtle: #1f1f23;
+  --color-primary: #f5f3ef;
+  --color-primary-hover: #ffffff;
+  --color-primary-ink: #f5f3ef;
+  --color-primary-foreground: #111113;
+  --color-violet-ink: #a59cff;
+  --color-success: #4cc98b;
+  --color-warning: #f0b44c;
+  background-color: var(--color-background);
+  color: var(--color-foreground);
 }

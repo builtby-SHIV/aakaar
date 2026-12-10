@@ -36,7 +36,7 @@ export function DashboardView({
     } = useDashboardProjects({ initialProjects });
 
     return (
-        <div className="min-h-screen bg-[#131415] text-[#F2F1ED] flex flex-col justify-between selection:bg-[#FA5089] selection:text-white">
+        <div className="min-h-screen bg-background text-foreground flex flex-col justify-between selection:bg-primary selection:text-primary-foreground">
         <div>
             <Navbar mode="app" />
 

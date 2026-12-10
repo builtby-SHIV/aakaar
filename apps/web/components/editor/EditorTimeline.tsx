@@ -128,19 +128,19 @@ const OperationBlock = ({
   let label = "";
 
   if (op.type === "zoom") {
-    bgClass = "bg-[#7C3AED]/20";
-    borderClass = "border-[#7C3AED]";
-    textClass = "text-[#A78BFA]";
+    bgClass = "bg-violet/20";
+    borderClass = "border-violet";
+    textClass = "text-violet-ink";
     label = "🔍 Zoom";
   } else if (op.type === "trim") {
-    bgClass = "bg-[#DC2626]/20";
-    borderClass = "border-[#DC2626]";
-    textClass = "text-[#F87171]";
+    bgClass = "bg-rec-hover/20";
+    borderClass = "border-rec-hover";
+    textClass = "text-rec";
     label = "✂️ Trim";
   } else if (op.type === "blur") {
-    bgClass = "bg-[#D97706]/20";
-    borderClass = "border-[#D97706]";
-    textClass = "text-[#FBBF24]";
+    bgClass = "bg-warning/20";
+    borderClass = "border-warning";
+    textClass = "text-warning";
     label = "Blur";
   }
 
@@ -149,7 +149,7 @@ const OperationBlock = ({
 
   return (
     <div
-      className={`absolute top-1 bottom-1 rounded-sm border flex items-center justify-center cursor-move overflow-hidden ${bgClass} ${textClass} ${isSelected ? `border-2 ${borderClass} opacity-100 z-20 shadow-md` : `border-opacity-50 border-dashed ${borderClass} opacity-80 z-10`}`}
+      className={`absolute top-1 bottom-1 rounded-sm border flex items-center justify-center cursor-move overflow-hidden ${bgClass} ${textClass} ${isSelected ? `border-2 ${borderClass} opacity-100 z-20` : `border-opacity-50 border-dashed ${borderClass} opacity-80 z-10`}`}
       style={{ left: `${leftPercent}%`, width: `${widthPercent}%` }}
       onPointerDown={(e) => handlePointerDown(e, 'move')}
       onPointerMove={handlePointerMove}
@@ -204,14 +204,14 @@ export const EditorTimeline: React.FC<EditorTimelineProps> = ({
   const effectOps = operations?.filter(op => op.type === 'blur') || [];
 
   return (
-    <footer className="h-72 border-t border-[#1F1F1F] bg-[#0D0D0D] flex flex-col z-30 shrink-0">
+    <footer className="h-72 border-t border-border-subtle bg-surface-sunken flex flex-col z-30 shrink-0">
       {/* Controls Bar */}
-      <div className="h-12 px-4 border-b border-[#1F1F1F] bg-[#111] flex items-center justify-between text-xs shrink-0">
+      <div className="h-12 px-4 border-b border-border-subtle bg-surface-sunken flex items-center justify-between text-xs shrink-0">
         <div className="flex items-center gap-4">
           <button
             type="button"
             onClick={onTogglePlay}
-            className="w-8 h-8 rounded-full bg-[#7C3AED] text-white flex items-center justify-center hover:bg-[#6D28D9] transition-colors cursor-pointer"
+            className="w-8 h-8 rounded-full bg-violet text-white flex items-center justify-center hover:bg-violet-ink transition-colors cursor-pointer"
             title={isPlaying ? "Pause (Space)" : "Play (Space)"}
           >
             {isPlaying ? (
@@ -224,39 +224,39 @@ export const EditorTimeline: React.FC<EditorTimelineProps> = ({
           <button
             type="button"
             onClick={onResetTime}
-            className="p-1 rounded text-[#8B8D90] hover:text-[#F2F1ED] cursor-pointer"
+            className="p-1 rounded text-muted hover:text-foreground cursor-pointer"
             title="Return to Start"
           >
             <RotateCcw className="w-4 h-4" />
           </button>
 
-          <div className="font-mono text-[#F2F1ED] flex items-center gap-1.5 num-tabular font-medium">
+          <div className="font-label text-foreground flex items-center gap-1.5 num-tabular font-medium">
             <span>{formatTime(currentTime)}</span>
-            <span className="text-[#6B6D70]">/</span>
-            <span className="text-[#6B6D70]">{formatTime(safeTotalDuration)}</span>
+            <span className="text-subtle">/</span>
+            <span className="text-subtle">{formatTime(safeTotalDuration)}</span>
           </div>
 
-          <Volume2 className="w-4 h-4 text-[#8B8D90] ml-2" />
+          <Volume2 className="w-4 h-4 text-muted ml-2" />
         </div>
 
         <div className="flex items-center gap-3">
           <button
             onClick={onAddTrim}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium border border-[#DC2626]/30 text-[#F87171] hover:bg-[#DC2626]/10 transition-colors cursor-pointer"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium border border-rec-hover/30 text-rec hover:bg-rec-hover/10 transition-colors cursor-pointer"
           >
             <Scissors className="w-3.5 h-3.5" />
             Insert a trim
           </button>
           <button
             onClick={onAddZoom}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium border border-[#7C3AED]/30 text-[#A78BFA] hover:bg-[#7C3AED]/10 transition-colors cursor-pointer"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium border border-violet/30 text-violet-ink hover:bg-violet/10 transition-colors cursor-pointer"
           >
             <ZoomIn className="w-3.5 h-3.5" />
             Add Zoom
           </button>
           <button
             onClick={onAddBlur}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium border border-[#D97706]/30 text-[#FBBF24] hover:bg-[#D97706]/10 transition-colors cursor-pointer"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium border border-warning/30 text-warning hover:bg-warning/10 transition-colors cursor-pointer"
           >
             <BoxSelect className="w-3.5 h-3.5" />
             Add Blur Box
@@ -265,12 +265,12 @@ export const EditorTimeline: React.FC<EditorTimelineProps> = ({
       </div>
 
       {/* Multitrack Timeline Area */}
-      <div className="flex flex-1 relative overflow-hidden bg-[#0D0D0D]">
+      <div className="flex flex-1 relative overflow-hidden bg-surface-sunken">
         {/* Track Labels */}
-        <div className="w-16 shrink-0 bg-[#141414] border-r border-[#1F1F1F] z-10 flex flex-col pointer-events-none">
-          <div className="h-6 border-b border-[#1F1F1F]" />
-          <div className="h-20 border-b border-[#1F1F1F] flex items-center justify-center text-[10px] text-[#8B8D90]">Video</div>
-          <div className="h-16 border-b border-[#1F1F1F] flex items-center justify-center text-[10px] text-[#8B8D90]">Effects</div>
+        <div className="w-16 shrink-0 bg-surface-sunken border-r border-border-subtle z-10 flex flex-col pointer-events-none">
+          <div className="h-6 border-b border-border-subtle" />
+          <div className="h-20 border-b border-border-subtle flex items-center justify-center text-[10px] text-muted">Video</div>
+          <div className="h-16 border-b border-border-subtle flex items-center justify-center text-[10px] text-muted">Effects</div>
         </div>
 
         {/* Timeline Tracks */}
@@ -283,7 +283,7 @@ export const EditorTimeline: React.FC<EditorTimelineProps> = ({
           className="flex-1 relative cursor-default select-none touch-none overflow-x-hidden"
         >
           {/* Time Ruler */}
-          <div className="h-6 relative border-b border-[#1F1F1F] text-[10px] text-[#8B8D90] font-mono pointer-events-none">
+          <div className="h-6 relative border-b border-border-subtle text-[10px] text-muted font-label pointer-events-none">
             {markers.map((time) => (
               <div
                 key={time}
@@ -293,14 +293,14 @@ export const EditorTimeline: React.FC<EditorTimelineProps> = ({
                   transform: 'translateX(-50%)'
                 }}
               >
-                <div className="h-1 w-px bg-[#8B8D90] mx-auto mb-0.5" />
+                <div className="h-1 w-px bg-muted mx-auto mb-0.5" />
                 {formatTime(time)}
               </div>
             ))}
           </div>
 
           {/* Video Track */}
-          <div className="h-20 relative bg-[#141414] border-b border-[#1F1F1F] overflow-hidden">
+          <div className="h-20 relative bg-surface-sunken border-b border-border-subtle overflow-hidden">
             <div className="absolute inset-0 opacity-30 pointer-events-none flex items-center">
                <WaveformPreview
                  bars={150}
@@ -325,7 +325,7 @@ export const EditorTimeline: React.FC<EditorTimelineProps> = ({
           </div>
 
           {/* Effects Track */}
-          <div className="h-16 relative bg-[#141414] border-b border-[#1F1F1F] overflow-hidden">
+          <div className="h-16 relative bg-surface-sunken border-b border-border-subtle overflow-hidden">
             {effectOps.map(op => (
               <OperationBlock
                 key={op.id}
@@ -341,12 +341,12 @@ export const EditorTimeline: React.FC<EditorTimelineProps> = ({
 
           {/* Playhead */}
           <div
-            className="absolute top-0 bottom-0 w-[2px] bg-[#7C3AED] z-30 pointer-events-none"
+            className="absolute top-0 bottom-0 w-[2px] bg-violet z-30 pointer-events-none"
             style={{
               left: `${Math.min(100, Math.max(0, (currentTime / safeTotalDuration) * 100))}%`,
             }}
           >
-            <div className="absolute top-0 -left-1.5 w-0 h-0 border-l-[7px] border-r-[7px] border-t-[8px] border-l-transparent border-r-transparent border-t-[#7C3AED]" />
+            <div className="absolute top-0 -left-1.5 w-0 h-0 border-l-[7px] border-r-[7px] border-t-[8px] border-l-transparent border-r-transparent border-t-violet" />
           </div>
         </div>
       </div>

@@ -1,5 +1,4 @@
-import { Plus, Radio } from "lucide-react";
-import Link from "next/link";
+import { Plus } from "lucide-react";
 import React from "react";
 
 interface DashboardHeaderProps {
@@ -18,43 +17,31 @@ export const DashboardHeader: React.FC<DashboardHeaderProps> = ({
   onNewProject,
 }) => {
   return (
-    <header className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 pb-6 border-b border-[#2E3033]">
+    <header className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 pb-6 border-b border-border">
       <div className="space-y-1.5">
-        <div className="flex items-center gap-2">
-          <span className="text-[10px] uppercase font-mono tracking-widest text-[#FA5089]">
+        <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+          <span className="text-[10px] uppercase font-label tracking-widest text-primary-ink">
             {workspaceName}
           </span>
-          <span className="text-[10px] font-mono text-[#8B8D90]">OPFS BUFFER ACTIVE</span>
+          <span className="text-[10px] font-label text-muted">OPFS BUFFER ACTIVE</span>
         </div>
-        <h1 className="text-2xl sm:text-3xl font-sans font-bold tracking-tight text-[#F2F1ED]">
+        <h1 className="text-4xl sm:text-5xl leading-none font-display text-foreground">
           Episodes & Media Stems
         </h1>
-        <p className="text-xs font-mono text-[#8B8D90]">
+        <p className="text-xs font-label text-muted">
           {projectCount} isolated session{projectCount === 1 ? "" : "s"} ·{" "}
           {mediaHours} hrs lossless 48kHz audio stored locally
         </p>
       </div>
 
-      {/* Main Actions: Quiet text action + New Recording */}
-      <div className="flex items-center gap-4">
-        <button
-          type="button"
-          onClick={onNewProject}
-          className="text-xs font-mono text-[#8B8D90] hover:text-[#FA5089] transition-colors flex items-center gap-1.5 cursor-pointer"
-        >
-          <Plus className="w-3.5 h-3.5" />
-          <span>+ Create project shell</span>
-        </button>
-
-        <button
-          type="button"
-          onClick={onNewProject}
-          className="px-4 py-2 border border-[#2E3033] bg-[#1A1B1D] hover:bg-[#242628] text-[#F2F1ED] text-xs font-mono rounded-md transition-all flex items-center gap-2 shadow-sm cursor-pointer"
-        >
-          <div className="w-2 h-2 rounded-full bg-[#EF4444] animate-rec-pulse" />
-          <span>Start Recording Studio</span>
-        </button>
-      </div>
+      <button
+        type="button"
+        onClick={onNewProject}
+        className="h-12 px-6 inline-flex items-center gap-2 rounded-full bg-primary text-primary-foreground text-base transition-colors hover:bg-primary-hover cursor-pointer self-start sm:self-auto"
+      >
+        <Plus className="w-4 h-4" aria-hidden="true" />
+        <span>New Project</span>
+      </button>
     </header>
   );
 };

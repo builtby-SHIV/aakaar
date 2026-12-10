@@ -1,9 +1,6 @@
 import type { Metadata } from "next";
 import "@livekit/components-styles";
-import {
-  JetBrains_Mono,
-  Plus_Jakarta_Sans,
-} from "next/font/google";
+import localFont from "next/font/local";
 import { ClientStoreProvider } from "../providers/clientStoreProvider";
 import { MeetingStoreProvider } from "../providers/meetingStoreProvider";
 import { TRPCReactProvider } from "../trpc/client";
@@ -11,18 +8,18 @@ import { ToastContainer } from "../components/ui/Toast";
 import "./globals.css";
 import { SessionProvider } from "next-auth/react";
 
-const sansGrotesk = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  variable: "--font-sans-grotesk",
+const geist = localFont({
+  src: "./fonts/GeistVF.woff",
+  variable: "--font-geist",
+  weight: "100 900",
   display: "swap",
-  weight: ["300", "400", "500", "600", "700", "800"],
 });
 
-const monoFont = JetBrains_Mono({
-  subsets: ["latin"],
-  variable: "--font-jetbrains-mono",
+const geistMono = localFont({
+  src: "./fonts/GeistMonoVF.woff",
+  variable: "--font-geist-mono",
+  weight: "100 900",
   display: "swap",
-  weight: ["400", "500", "600", "700"],
 });
 
 export const metadata: Metadata = {
@@ -56,9 +53,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${sansGrotesk.variable} ${monoFont.variable} dark`}
+      className={`${geist.variable} ${geistMono.variable}`}
     >
-      <body className="font-sans antialiased bg-[#131415] text-[#F2F1ED] min-h-screen selection:bg-[#FA5089] selection:text-white">
+      <body className="font-sans antialiased bg-background text-foreground min-h-screen selection:bg-primary selection:text-primary-foreground">
         <SessionProvider>
           <TRPCReactProvider>
             <ClientStoreProvider>

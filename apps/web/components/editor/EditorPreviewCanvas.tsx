@@ -41,9 +41,9 @@ export const EditorPreviewCanvas: React.FC<EditorPreviewCanvasProps> = ({
   const [railActiveTool, setRailActiveTool] = useState<string | null>(null);
 
   return (
-    <main className="flex-1 bg-[#131415] flex items-center justify-center p-6 relative overflow-hidden">
+    <main className="flex-1 bg-background flex items-center justify-center p-6 relative overflow-hidden">
       <div
-        className={`transition-all duration-300 relative rounded-xl overflow-hidden border border-[#2E3033] bg-[#1A1B1D] shadow-2xl flex flex-col justify-between group ${
+        className={`transition-all duration-300 relative rounded-xl overflow-hidden theme-dark border border-border bg-surface flex flex-col justify-between group ${
           aspectRatio === "16:9"
             ? "w-full max-w-4xl aspect-video"
             : aspectRatio === "9:16"
@@ -53,8 +53,8 @@ export const EditorPreviewCanvas: React.FC<EditorPreviewCanvasProps> = ({
       >
         {/* Top Watermark / Brand Badge */}
         {showWatermark && (
-          <div className="absolute top-4 left-4 z-20 flex items-center gap-2 px-2.5 py-1 rounded bg-[#131415]/70 backdrop-blur-md border border-white/10 text-white text-xs font-mono">
-            <span className="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse" />
+          <div className="absolute top-4 left-4 z-20 flex items-center gap-2 px-2.5 py-1 rounded bg-ink/75 backdrop-blur-md border border-white/10 text-white text-xs font-label">
+            <span className="w-1.5 h-1.5 rounded-full bg-rec animate-pulse" />
             <span>AAKAAR EP.14</span>
           </div>
         )}
@@ -68,7 +68,7 @@ export const EditorPreviewCanvas: React.FC<EditorPreviewCanvasProps> = ({
           }`}
           title={isPlaying ? "Pause Video" : "Play Video"}
         >
-          <div className="w-16 h-16 rounded-full bg-[#131415]/90 border border-white/25 text-white flex items-center justify-center shadow-2xl hover:scale-110 transition-transform">
+          <div className="w-16 h-16 rounded-full bg-ink/75 border border-white/25 text-white flex items-center justify-center hover:scale-110 transition-transform">
             {isPlaying ? (
               <Pause className="w-7 h-7" />
             ) : (
@@ -95,17 +95,17 @@ export const EditorPreviewCanvas: React.FC<EditorPreviewCanvasProps> = ({
           {layoutMode === "split" && (
             <div className="w-full h-full grid grid-cols-2 gap-3">
               {/* Host Screen */}
-              <div className="h-full rounded-lg bg-[#1E1F21] border border-[#2E3033] flex flex-col justify-between p-3 relative overflow-hidden">
+              <div className="h-full rounded-lg bg-surface border border-border flex flex-col justify-between p-3 relative overflow-hidden">
                 <div className="flex items-center justify-between z-10">
-                  <span className="text-[11px] font-mono text-[#C0C1C3]">
+                  <span className="text-[11px] font-label text-soft">
                     Alex Rivers (Host)
                   </span>
-                  <span className="text-[10px] font-mono text-blue-400">
+                  <span className="text-[10px] font-label text-violet-ink">
                     1080p Local
                   </span>
                 </div>
                 <div className="absolute inset-0 flex items-center justify-center">
-                  <div className="w-16 h-16 rounded-full bg-gradient-to-tr from-[#38393C] to-[#6B6D70] flex items-center justify-center text-white text-lg font-light shadow-md">
+                  <div className="w-16 h-16 rounded-full bg-gradient-to-tr from-ink to-soft flex items-center justify-center text-white text-lg font-light">
                     AR
                   </div>
                 </div>
@@ -118,24 +118,24 @@ export const EditorPreviewCanvas: React.FC<EditorPreviewCanvasProps> = ({
                     progress={currentTime / totalDuration}
                     animated={isPlaying}
                   />
-                  <span className="text-[10px] font-mono text-[#8B8D90]">
+                  <span className="text-[10px] font-label text-muted">
                     -14 LUFS
                   </span>
                 </div>
               </div>
 
               {/* Guest Screen */}
-              <div className="h-full rounded-lg bg-[#1E1F21] border border-[#2E3033] flex flex-col justify-between p-3 relative overflow-hidden">
+              <div className="h-full rounded-lg bg-surface border border-border flex flex-col justify-between p-3 relative overflow-hidden">
                 <div className="flex items-center justify-between z-10">
-                  <span className="text-[11px] font-mono text-[#C0C1C3]">
+                  <span className="text-[11px] font-label text-soft">
                     Elena Chen (Guest)
                   </span>
-                  <span className="text-[10px] font-mono text-emerald-400">
+                  <span className="text-[10px] font-label text-success">
                     1080p Local
                   </span>
                 </div>
                 <div className="absolute inset-0 flex items-center justify-center">
-                  <div className="w-16 h-16 rounded-full bg-gradient-to-tr from-[#7C3AED] to-[#A78BFA] flex items-center justify-center text-white text-lg font-light shadow-md">
+                  <div className="w-16 h-16 rounded-full bg-gradient-to-tr from-violet-ink to-violet flex items-center justify-center text-white text-lg font-light">
                     EC
                   </div>
                 </div>
@@ -148,7 +148,7 @@ export const EditorPreviewCanvas: React.FC<EditorPreviewCanvasProps> = ({
                     progress={currentTime / totalDuration}
                     animated={isPlaying}
                   />
-                  <span className="text-[10px] font-mono text-[#8B8D90]">
+                  <span className="text-[10px] font-label text-muted">
                     -14 LUFS
                   </span>
                 </div>
@@ -157,12 +157,12 @@ export const EditorPreviewCanvas: React.FC<EditorPreviewCanvasProps> = ({
           )}
 
           {layoutMode === "host" && (
-            <div className="w-full h-full rounded-lg bg-[#1E1F21] border border-[#2E3033] flex flex-col justify-between p-4 relative overflow-hidden">
-              <span className="text-xs font-mono text-[#C0C1C3] z-10">
+            <div className="w-full h-full rounded-lg bg-surface border border-border flex flex-col justify-between p-4 relative overflow-hidden">
+              <span className="text-xs font-label text-soft z-10">
                 Alex Rivers (Speaker Focus)
               </span>
               <div className="absolute inset-0 flex items-center justify-center">
-                <div className="w-24 h-24 rounded-full bg-gradient-to-tr from-[#38393C] to-[#6B6D70] flex items-center justify-center text-white text-2xl font-light">
+                <div className="w-24 h-24 rounded-full bg-gradient-to-tr from-ink to-soft flex items-center justify-center text-white text-2xl font-light">
                   AR
                 </div>
               </div>
@@ -180,12 +180,12 @@ export const EditorPreviewCanvas: React.FC<EditorPreviewCanvasProps> = ({
           )}
 
           {layoutMode === "guest" && (
-            <div className="w-full h-full rounded-lg bg-[#1E1F21] border border-[#2E3033] flex flex-col justify-between p-4 relative overflow-hidden">
-              <span className="text-xs font-mono text-[#C0C1C3] z-10">
+            <div className="w-full h-full rounded-lg bg-surface border border-border flex flex-col justify-between p-4 relative overflow-hidden">
+              <span className="text-xs font-label text-soft z-10">
                 Elena Chen (Speaker Focus)
               </span>
               <div className="absolute inset-0 flex items-center justify-center">
-                <div className="w-24 h-24 rounded-full bg-gradient-to-tr from-[#7C3AED] to-[#A78BFA] flex items-center justify-center text-white text-2xl font-light">
+                <div className="w-24 h-24 rounded-full bg-gradient-to-tr from-violet-ink to-violet flex items-center justify-center text-white text-2xl font-light">
                   EC
                 </div>
               </div>
@@ -203,16 +203,16 @@ export const EditorPreviewCanvas: React.FC<EditorPreviewCanvasProps> = ({
           )}
 
           {layoutMode === "pip" && (
-            <div className="w-full h-full rounded-lg bg-[#1E1F21] border border-[#2E3033] p-4 relative overflow-hidden">
+            <div className="w-full h-full rounded-lg bg-surface border border-border p-4 relative overflow-hidden">
               <div className="w-full h-full flex items-center justify-center">
-                <div className="w-20 h-20 rounded-full bg-gradient-to-tr from-[#38393C] to-[#6B6D70] flex items-center justify-center text-white text-xl">
+                <div className="w-20 h-20 rounded-full bg-gradient-to-tr from-ink to-soft flex items-center justify-center text-white text-xl">
                   AR
                 </div>
               </div>
 
               {/* PiP Overlay */}
-              <div className="absolute bottom-4 right-4 w-36 aspect-video rounded-md bg-[#1A1B1D] border border-[#2E3033] flex items-center justify-center shadow-xl">
-                <span className="text-[10px] font-mono text-[#C0C1C3]">
+              <div className="absolute bottom-4 right-4 w-36 aspect-video rounded-md bg-surface border border-border flex items-center justify-center">
+                <span className="text-[10px] font-label text-soft">
                   Elena Chen (Guest)
                 </span>
               </div>
@@ -223,7 +223,7 @@ export const EditorPreviewCanvas: React.FC<EditorPreviewCanvasProps> = ({
         {/* Live Burned-in Caption Overlay */}
         {currentCaption && (
           <div
-            className={`absolute left-1/2 -translate-x-1/2 px-6 py-2.5 rounded-lg bg-[#131415]/85 backdrop-blur-md border border-white/10 text-white text-center shadow-2xl max-w-[85%] z-20 transition-all ${
+            className={`absolute left-1/2 -translate-x-1/2 px-6 py-2.5 rounded-lg bg-ink/75 backdrop-blur-md border border-white/10 text-white text-center max-w-[85%] z-20 transition-all ${
               captionPosition === "bottom"
                 ? "bottom-8"
                 : captionPosition === "middle"
@@ -232,7 +232,7 @@ export const EditorPreviewCanvas: React.FC<EditorPreviewCanvasProps> = ({
             }`}
           >
             <p className="text-sm sm:text-base font-normal tracking-tight leading-snug">
-              <span className="text-[#FA5089] font-medium mr-1.5 font-mono text-xs">
+              <span className="text-primary-ink font-medium mr-1.5 font-label text-xs">
                 [{currentCaption.speaker}]:
               </span>
               &ldquo;{currentCaption.text}&rdquo;

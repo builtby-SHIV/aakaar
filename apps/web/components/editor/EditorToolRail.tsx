@@ -33,7 +33,7 @@ export const EditorToolRail: React.FC<EditorToolRailProps> = ({
   ];
 
   return (
-    <div className="absolute right-3 top-1/2 -translate-y-1/2 flex flex-col gap-1.5 p-1.5 bg-[#1A1B1D]/90 backdrop-blur-sm border border-[#2E3033] rounded-lg z-30 shadow-xl">
+    <div className="absolute right-3 top-1/2 -translate-y-1/2 flex flex-col gap-1.5 p-1.5 bg-surface/90 backdrop-blur-sm border border-border rounded-lg z-30">
       {tools.map((tool) => {
         const Icon = tool.icon;
         const isActive = activeTool === tool.id;
@@ -45,8 +45,8 @@ export const EditorToolRail: React.FC<EditorToolRailProps> = ({
             title={tool.label}
             className={`w-9 h-9 flex items-center justify-center rounded transition-colors ${
               isActive
-                ? "bg-[#7C3AED] text-white"
-                : "text-[#8B8D90] hover:text-[#F2F1ED] hover:bg-[#2E3033]"
+                ? "bg-violet text-white"
+                : "text-muted hover:text-foreground hover:bg-border"
             }`}
           >
             <Icon className="w-4 h-4" />

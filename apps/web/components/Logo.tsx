@@ -33,24 +33,24 @@ export function Logo({ size = "md", showTagline = false, href = "/", className =
           xmlns="http://www.w3.org/2000/svg"
           className="w-full h-full transition-transform duration-200 group-hover:scale-105"
         >
-          <rect width="28" height="28" rx="6" fill="#1A1B1D" stroke="#2E3033" strokeWidth="1" />
+          <rect width="28" height="28" rx="6" fill="var(--color-ink)" stroke="rgba(255,255,255,0.12)" strokeWidth="1" />
           <path
             d="M7 14L11 8H17L21 14L17 20H11L7 14Z"
-            stroke="#F2F1ED"
+            stroke="var(--color-paper)"
             strokeWidth="1.6"
             strokeLinejoin="round"
           />
-          <circle cx="14" cy="14" r="2.5" fill="#FA5089" />
+          <circle cx="14" cy="14" r="2.5" fill="var(--color-signal)" />
         </svg>
       </div>
 
       {/* Brand Wordmark & Technical Version Badge */}
       <div className="flex items-center gap-2">
-        <span className={`tracking-[-0.03em] text-[#F2F1ED] font-sans ${textSizes[size]}`}>
+        <span className={`tracking-[-0.03em] text-foreground font-sans font-medium ${textSizes[size]}`}>
           Aakaar
         </span>
         {showTagline && (
-          <span className="text-[9px] uppercase tracking-widest font-mono text-[#8B8D90] px-1.5 py-0.5 rounded bg-[#242628] border border-[#2E3033]">
+          <span className="text-[9px] uppercase tracking-widest font-label text-muted px-1.5 py-0.5 rounded bg-surface-hover border border-border">
             STUDIO
           </span>
         )}

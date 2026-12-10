@@ -277,18 +277,18 @@ export function RecordButton({ onStart, onStop, projectId }: RecordButtonProps) 
             onClick={handleToggleRecording}
             className={`flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-medium transition-all cursor-pointer ${
                 isRecording
-                    ? "bg-red-950/60 text-red-200 hover:bg-red-900/60 border border-red-500/30"
+                    ? "bg-rec/10 text-rec hover:bg-rec/15 border border-rec/30"
                     : "bg-surface-hover text-foreground hover:bg-border border border-border-strong"
             }`}
         >
             {isRecording ? (
                 <>
-                    <Square className="w-2.5 h-2.5 fill-red-400 text-red-400" />
+                    <Square className="w-2.5 h-2.5 fill-red-400 text-rec" />
                     <span>Stop Recording</span>
                 </>
             ) : (
                 <>
-                    <Circle className="w-2.5 h-2.5 fill-red-500 text-red-500" />
+                    <Circle className="w-2.5 h-2.5 fill-red-500 text-rec" />
                     <span>Start Recording</span>
                 </>
             )}

@@ -68,10 +68,10 @@ export function ExportModal({
 
     return (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm animate-fade">
-        <div className="bg-[#1A1B1D] border border-[#2E3033] rounded-xl max-w-lg w-full p-6 shadow-2xl relative text-[#F2F1ED]">
+        <div className="bg-surface border border-border rounded-xl max-w-lg w-full p-6 relative text-foreground">
             <button
             onClick={handleReset}
-            className="absolute top-5 right-5 text-[#8B8D90] hover:text-[#F2F1ED] p-1 rounded hover:bg-[#242628] transition-colors"
+            className="absolute top-5 right-5 text-muted hover:text-foreground p-1 rounded hover:bg-surface-hover transition-colors"
             >
             <X className="w-4 h-4" />
             </button>
@@ -80,34 +80,34 @@ export function ExportModal({
             <div className="space-y-6">
                 <div>
                 <div className="flex items-center gap-2">
-                    <span className="text-[10px] uppercase tracking-widest font-mono text-[#FA5089] bg-[#FA5089]/10 px-2 py-0.5 rounded border border-[#FA5089]/20">
+                    <span className="text-[10px] uppercase tracking-widest font-label text-primary-ink bg-primary/10 px-2 py-0.5 rounded border border-primary/20">
                     RENDER PIPELINE
                     </span>
-                    <span className="text-[10px] font-mono text-[#8B8D90]">CLIENT-SIDE WASM</span>
+                    <span className="text-[10px] font-label text-muted">CLIENT-SIDE WASM</span>
                 </div>
-                <h3 className="text-lg font-medium text-[#F2F1ED] tracking-tight mt-1.5 font-sans">
+                <h3 className="text-lg font-medium text-foreground tracking-tight mt-1.5 font-sans">
                     {projectTitle}
                 </h3>
-                <p className="text-xs text-[#8B8D90] mt-0.5 font-mono">Duration: {duration} · 2 isolated streams</p>
+                <p className="text-xs text-muted mt-0.5 font-label">Duration: {duration} · 2 isolated streams</p>
                 </div>
 
                 {/* Presets */}
                 <div className="space-y-2">
-                <label className="text-xs font-mono text-[#8B8D90] uppercase tracking-wider">Target Preset</label>
+                <label className="text-xs font-label text-muted uppercase tracking-wider">Target Preset</label>
                 <div className="grid grid-cols-3 gap-2.5">
                     <button
                     type="button"
                     onClick={() => setSelectedPreset("youtube")}
                     className={`p-3 rounded-lg border text-left transition-all flex flex-col justify-between h-24 ${
                         selectedPreset === "youtube"
-                        ? "border-[#FA5089] bg-[#242628] text-[#F2F1ED]"
-                        : "border-[#2E3033] hover:border-[#38393C] bg-[#131415] text-[#8B8D90]"
+                        ? "border-primary bg-surface-hover text-foreground"
+                        : "border-border hover:border-border-strong bg-background text-muted"
                     }`}
                     >
-                    <Video className="w-4 h-4 text-[#FA5089]" />
+                    <Video className="w-4 h-4 text-primary-ink" />
                     <div>
-                        <div className="text-xs font-medium text-[#F2F1ED]">YouTube Master</div>
-                        <div className="text-[10px] text-[#8B8D90] font-mono">16:9 Landscape</div>
+                        <div className="text-xs font-medium text-foreground">YouTube Master</div>
+                        <div className="text-[10px] text-muted font-label">16:9 Landscape</div>
                     </div>
                     </button>
 
@@ -116,14 +116,14 @@ export function ExportModal({
                     onClick={() => setSelectedPreset("short")}
                     className={`p-3 rounded-lg border text-left transition-all flex flex-col justify-between h-24 ${
                         selectedPreset === "short"
-                        ? "border-[#FA5089] bg-[#242628] text-[#F2F1ED]"
-                        : "border-[#2E3033] hover:border-[#38393C] bg-[#131415] text-[#8B8D90]"
+                        ? "border-primary bg-surface-hover text-foreground"
+                        : "border-border hover:border-border-strong bg-background text-muted"
                     }`}
                     >
-                    <Smartphone className="w-4 h-4 text-[#FA5089]" />
+                    <Smartphone className="w-4 h-4 text-primary-ink" />
                     <div>
-                        <div className="text-xs font-medium text-[#F2F1ED]">Vertical Clip</div>
-                        <div className="text-[10px] text-[#8B8D90] font-mono">9:16 Social</div>
+                        <div className="text-xs font-medium text-foreground">Vertical Clip</div>
+                        <div className="text-[10px] text-muted font-label">9:16 Social</div>
                     </div>
                     </button>
 
@@ -132,36 +132,36 @@ export function ExportModal({
                     onClick={() => setSelectedPreset("podcast")}
                     className={`p-3 rounded-lg border text-left transition-all flex flex-col justify-between h-24 ${
                         selectedPreset === "podcast"
-                        ? "border-[#FA5089] bg-[#242628] text-[#F2F1ED]"
-                        : "border-[#2E3033] hover:border-[#38393C] bg-[#131415] text-[#8B8D90]"
+                        ? "border-primary bg-surface-hover text-foreground"
+                        : "border-border hover:border-border-strong bg-background text-muted"
                     }`}
                     >
-                    <Music className="w-4 h-4 text-[#FA5089]" />
+                    <Music className="w-4 h-4 text-primary-ink" />
                     <div>
-                        <div className="text-xs font-medium text-[#F2F1ED]">Audio Stems</div>
-                        <div className="text-[10px] text-[#8B8D90] font-mono">48 kHz Lossless</div>
+                        <div className="text-xs font-medium text-foreground">Audio Stems</div>
+                        <div className="text-[10px] text-muted font-label">48 kHz Lossless</div>
                     </div>
                     </button>
                 </div>
                 </div>
 
                 {/* Technical Parameters */}
-                <div className="space-y-3 pt-3 border-t border-[#2E3033]">
+                <div className="space-y-3 pt-3 border-t border-border">
                 <div className="flex items-center justify-between text-xs">
-                    <span className="text-[#8B8D90] font-mono">RESOLUTION</span>
-                    <div className="flex items-center gap-1.5 bg-[#131415] p-0.5 rounded border border-[#2E3033]">
+                    <span className="text-muted font-label">RESOLUTION</span>
+                    <div className="flex items-center gap-1.5 bg-background p-0.5 rounded border border-border">
                     <button
                         onClick={() => setResolution("1080p")}
-                        className={`px-2.5 py-1 rounded text-xs font-mono transition-all ${
-                        resolution === "1080p" ? "bg-[#242628] text-[#F2F1ED] font-medium" : "text-[#8B8D90]"
+                        className={`px-2.5 py-1 rounded text-xs font-label transition-all ${
+                        resolution === "1080p" ? "bg-surface-hover text-foreground font-medium" : "text-muted"
                         }`}
                     >
                         1080p FHD
                     </button>
                     <button
                         onClick={() => setResolution("4k")}
-                        className={`px-2.5 py-1 rounded text-xs font-mono transition-all ${
-                        resolution === "4k" ? "bg-[#242628] text-[#F2F1ED] font-medium" : "text-[#8B8D90]"
+                        className={`px-2.5 py-1 rounded text-xs font-label transition-all ${
+                        resolution === "4k" ? "bg-surface-hover text-foreground font-medium" : "text-muted"
                         }`}
                     >
                         4K UHD
@@ -170,22 +170,22 @@ export function ExportModal({
                 </div>
 
                 <div className="flex items-center justify-between text-xs">
-                    <span className="text-[#8B8D90] font-mono">BURN_IN_SUBTITLES</span>
+                    <span className="text-muted font-label">BURN_IN_SUBTITLES</span>
                     <input
                     type="checkbox"
                     checked={burnCaptions}
                     onChange={(e) => setBurnCaptions(e.target.checked)}
-                    className="accent-[#FA5089] w-4 h-4 cursor-pointer"
+                    className="accent-primary w-4 h-4 cursor-pointer"
                     />
                 </div>
 
                 <div className="flex items-center justify-between text-xs">
-                    <span className="text-[#8B8D90] font-mono">STUDIO_EQ_LEVELING (-14 LUFS)</span>
+                    <span className="text-muted font-label">STUDIO_EQ_LEVELING (-14 LUFS)</span>
                     <input
                     type="checkbox"
                     checked={noiseReduction}
                     onChange={(e) => setNoiseReduction(e.target.checked)}
-                    className="accent-[#FA5089] w-4 h-4 cursor-pointer"
+                    className="accent-primary w-4 h-4 cursor-pointer"
                     />
                 </div>
 
@@ -194,15 +194,15 @@ export function ExportModal({
                     <button
                     type="button"
                     onClick={() => setShowCli(!showCli)}
-                    className="text-[11px] font-mono text-[#8B8D90] hover:text-[#F2F1ED] flex items-center gap-1.5 transition-colors"
+                    className="text-[11px] font-label text-muted hover:text-foreground flex items-center gap-1.5 transition-colors"
                     >
-                    <Terminal className="w-3 h-3 text-[#FA5089]" />
+                    <Terminal className="w-3 h-3 text-primary-ink" />
                     <span>{showCli ? "Hide cURL command" : "Show cURL API call"}</span>
                     </button>
 
                     {showCli && (
-                    <div className="mt-2 p-2.5 rounded bg-[#131415] border border-[#2E3033] relative">
-                        <pre className="text-[10px] font-mono text-emerald-400 overflow-x-auto select-all">
+                    <div className="mt-2 p-2.5 rounded bg-background border border-border relative">
+                        <pre className="text-[10px] font-mono text-success overflow-x-auto select-all">
                         {cliCommand}
                         </pre>
                         <button
@@ -211,9 +211,9 @@ export function ExportModal({
                             setCopiedCli(true);
                             setTimeout(() => setCopiedCli(false), 2000);
                         }}
-                        className="absolute top-2 right-2 p-1 text-[#8B8D90] hover:text-white bg-[#1A1B1D] rounded border border-[#2E3033]"
+                        className="absolute top-2 right-2 p-1 text-muted hover:text-foreground bg-surface rounded border border-border"
                         >
-                        {copiedCli ? <Check className="w-3 h-3 text-emerald-400" /> : <Copy className="w-3 h-3" />}
+                        {copiedCli ? <Check className="w-3 h-3 text-success" /> : <Copy className="w-3 h-3" />}
                         </button>
                     </div>
                     )}
@@ -221,16 +221,16 @@ export function ExportModal({
                 </div>
 
                 {/* Actions */}
-                <div className="pt-4 flex items-center justify-end gap-3 border-t border-[#2E3033]">
+                <div className="pt-4 flex items-center justify-end gap-3 border-t border-border">
                 <button
                     onClick={onClose}
-                    className="px-3.5 py-1.5 text-xs text-[#8B8D90] hover:text-[#F2F1ED] transition-colors font-mono"
+                    className="px-3.5 py-1.5 text-xs text-muted hover:text-foreground transition-colors font-label"
                 >
                     Cancel
                 </button>
                 <button
                     onClick={handleStartExport}
-                    className="px-4 py-2 text-xs font-medium bg-[#FA5089] hover:bg-[#E03F74] text-white rounded-md transition-all flex items-center gap-1.5 shadow-sm shadow-[#FA5089]/20"
+                    className="px-4 py-2 text-xs font-medium bg-primary hover:bg-primary-hover text-white rounded-full transition-all flex items-center gap-1.5"
                 >
                     <span>Compile & Export</span>
                 </button>
@@ -240,25 +240,25 @@ export function ExportModal({
 
             {exportState === "rendering" && (
             <div className="py-8 space-y-6 text-center">
-                <div className="w-12 h-12 rounded-full border-2 border-[#FA5089] border-t-transparent animate-spin mx-auto" />
+                <div className="w-12 h-12 rounded-full border-2 border-primary border-t-transparent animate-spin mx-auto" />
                 
                 <div className="space-y-2">
-                <span className="text-[10px] font-mono uppercase tracking-wider text-[#FA5089]">WASM Pipeline Active</span>
-                <h4 className="text-base font-medium text-[#F2F1ED]">Encoding Master Container...</h4>
-                <p className="text-xs text-[#8B8D90] font-mono h-4 truncate">{currentStep}</p>
+                <span className="text-[10px] font-label uppercase tracking-wider text-primary-ink">WASM Pipeline Active</span>
+                <h4 className="text-base font-medium text-foreground">Encoding Master Container...</h4>
+                <p className="text-xs text-muted font-label h-4 truncate">{currentStep}</p>
                 </div>
 
                 {/* Progress Bar */}
                 <div className="space-y-1.5 max-w-xs mx-auto">
-                <div className="w-full h-1.5 bg-[#2E3033] rounded-full overflow-hidden">
+                <div className="w-full h-1.5 bg-border rounded-full overflow-hidden">
                     <div
-                    className="h-full bg-[#FA5089] transition-all duration-150"
+                    className="h-full bg-primary transition-all duration-150"
                     style={{ width: `${progress}%` }}
                     />
                 </div>
-                <div className="flex justify-between text-[11px] font-mono text-[#8B8D90]">
+                <div className="flex justify-between text-[11px] font-label text-muted">
                     <span>Progress</span>
-                    <span className="text-[#F2F1ED]">{progress}%</span>
+                    <span className="text-foreground">{progress}%</span>
                 </div>
                 </div>
             </div>
@@ -266,14 +266,14 @@ export function ExportModal({
 
             {exportState === "completed" && (
             <div className="py-6 space-y-6 text-center animate-fade">
-                <div className="w-12 h-12 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 flex items-center justify-center mx-auto">
+                <div className="w-12 h-12 rounded-full bg-success/10 border border-success/25 text-success flex items-center justify-center mx-auto">
                 <Check className="w-6 h-6" />
                 </div>
 
                 <div className="space-y-1">
-                <span className="text-[10px] font-mono text-emerald-400 uppercase tracking-widest">Master Ready</span>
-                <h4 className="text-lg font-medium text-[#F2F1ED]">Export Complete</h4>
-                <p className="text-xs text-[#8B8D90] font-mono">
+                <span className="text-[10px] font-label text-success uppercase tracking-widest">Master Ready</span>
+                <h4 className="text-lg font-medium text-foreground">Export Complete</h4>
+                <p className="text-xs text-muted font-label">
                     1080p ProRes / H.264 · 48 kHz PCM Stereo · 1.2 GB
                 </p>
                 </div>
@@ -285,7 +285,7 @@ export function ExportModal({
                     e.preventDefault();
                     alert("Downloading master: " + projectTitle.toLowerCase().replace(/\s+/g, "_") + ".mp4");
                     }}
-                    className="w-full sm:w-auto px-5 py-2 text-xs font-medium bg-[#FA5089] hover:bg-[#E03F74] text-white rounded-md transition-all flex items-center justify-center gap-2"
+                    className="w-full sm:w-auto px-5 py-2 text-xs font-medium bg-primary hover:bg-primary-hover text-white rounded-full transition-all flex items-center justify-center gap-2"
                 >
                     <Download className="w-3.5 h-3.5" />
                     <span>Download Master (.mp4)</span>
@@ -293,9 +293,9 @@ export function ExportModal({
 
                 <button
                     onClick={() => alert("Permanent share URL copied: https://aakaar.studio/stream/ep12")}
-                    className="w-full sm:w-auto px-4 py-2 text-xs font-medium border border-[#2E3033] bg-[#242628] hover:bg-[#2C2E30] text-[#F2F1ED] rounded-md transition-all flex items-center justify-center gap-2 font-mono"
+                    className="w-full sm:w-auto px-4 py-2 text-xs font-medium border border-border bg-surface-hover hover:bg-surface-elevated text-foreground rounded-full transition-all flex items-center justify-center gap-2 font-label"
                 >
-                    <Share2 className="w-3.5 h-3.5 text-[#8B8D90]" />
+                    <Share2 className="w-3.5 h-3.5 text-muted" />
                     <span>Copy Stream URL</span>
                 </button>
                 </div>

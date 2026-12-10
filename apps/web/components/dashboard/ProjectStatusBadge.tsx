@@ -6,19 +6,19 @@ interface ProjectStatusBadgeProps {
 }
 
 const STATUS_STYLES: Record<ProjectStatus, string> = {
-  Published: "bg-emerald-950/40 text-emerald-400 border border-emerald-500/20",
-  Edited: "bg-blue-950/40 text-blue-400 border border-blue-500/20",
-  Draft: "bg-[#242628] text-[#8B8D90] border border-[#2E3033]",
-  Recording: "bg-red-950/40 text-[#EF4444] border border-red-500/20",
+  Published: "bg-success/10 text-success border border-success/25",
+  Edited: "bg-violet/10 text-violet-ink border border-violet/25",
+  Draft: "bg-surface-hover text-muted border border-border",
+  Recording: "bg-rec/10 text-rec border border-rec/30",
 };
 
 export const ProjectStatusBadge: React.FC<ProjectStatusBadgeProps> = ({
   status,
 }) => {
-  const style = STATUS_STYLES[status] || "bg-[#242628] text-[#8B8D90] border border-[#2E3033]";
+  const style = STATUS_STYLES[status] || "bg-surface-hover text-muted border border-border";
 
   return (
-    <span className={`px-2 py-0.5 rounded text-[10px] font-mono tracking-wider uppercase ${style}`}>
+    <span className={`px-2 py-0.5 rounded text-[10px] font-label tracking-wider uppercase ${style}`}>
       {status}
     </span>
   );

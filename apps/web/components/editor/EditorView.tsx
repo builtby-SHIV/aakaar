@@ -99,7 +99,7 @@ export function EditorView({
   };
 
   return (
-    <div className="h-screen w-screen bg-[#111] text-[#F2F1ED] flex flex-col justify-between overflow-hidden select-none">
+    <div className="h-dvh w-full bg-background text-foreground flex flex-col justify-between overflow-hidden select-none">
       {/* 1. TOP EDITORIAL BAR */}
       <EditorHeader
         projectId={projectId}

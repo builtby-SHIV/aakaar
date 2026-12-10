@@ -46,15 +46,15 @@ export const BrandKitForm: React.FC<BrandKitFormProps> = ({
 
       {/* Save Button */}
       <div className="flex items-center justify-between pt-4">
-        <span className="text-xs text-[#8B8D90]">
+        <span className="text-xs text-muted">
           All settings sync locally to your browser storage.
         </span>
         <button
           type="submit"
-          className="px-6 py-2.5 bg-[#FA5089] text-white text-xs font-medium rounded-md hover:bg-[#E8457B] transition-all flex items-center gap-2 shadow-sm cursor-pointer"
+          className="px-6 py-2.5 bg-primary text-white text-xs font-medium rounded-full hover:bg-primary-hover transition-all flex items-center gap-2 cursor-pointer"
         >
           {saved ? (
-            <Check className="w-4 h-4 text-emerald-400" />
+            <Check className="w-4 h-4 text-success" />
           ) : (
             <Sparkles className="w-4 h-4" />
           )}

@@ -156,7 +156,7 @@ export const VideoOverlays: React.FC<VideoOverlaysProps> = ({
 
             {/* Label */}
             <div
-              className="absolute -top-6 left-0 px-1.5 py-0.5 rounded text-[10px] font-mono font-medium whitespace-nowrap"
+              className="absolute -top-6 left-0 px-1.5 py-0.5 rounded text-[10px] font-label font-medium whitespace-nowrap"
               style={{ color, backgroundColor: color + "22" }}
             >
               {isZoom ? `${(op as ZoomOperation).scale}x Zoom` : "Blur"}

@@ -127,19 +127,19 @@ export function VideoMeetLobbyView() {
         return null;
 
     return (
-        <div className="min-h-screen bg-[#131415] text-[#F2F1ED] py-12">
+        <div className="min-h-screen bg-background text-foreground py-12">
             {projectQuery.data?.name && (
                 <div className="max-w-2xl mx-auto mb-4 text-center">
-                    <span className="text-[10px] uppercase font-mono tracking-widest text-[#FA5089]">
+                    <span className="text-[10px] uppercase font-label tracking-widest text-primary-ink">
                         PROJECT SESSION
                     </span>
-                    <h2 className="text-xl font-bold font-sans text-white mt-0.5">
+                    <h2 className="text-3xl leading-none font-display text-foreground mt-0.5">
                         {projectQuery.data.name}
                     </h2>
                 </div>
             )}
             {errorMessage && (
-                <div className="max-w-2xl mx-auto mb-6 p-4 rounded-xl bg-[#EF4444]/10 border border-[#EF4444]/30 text-xs text-[#EF4444] font-mono text-center">
+                <div className="max-w-2xl mx-auto mb-6 p-4 rounded-xl bg-rec/10 border border-rec/30 text-xs text-rec font-label text-center">
                     {errorMessage}
                 </div>
             )}

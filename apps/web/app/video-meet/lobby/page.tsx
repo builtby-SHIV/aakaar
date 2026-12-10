@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function Page() {
     return (
-        <Suspense fallback={<div className="min-h-screen bg-[#131415]" />}>
+        <Suspense fallback={<div className="min-h-screen bg-background" />}>
             <VideoMeetLobbyView />
         </Suspense>
     );

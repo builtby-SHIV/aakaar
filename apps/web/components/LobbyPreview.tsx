@@ -258,7 +258,7 @@ export function LobbyPreview({
                     rounded-2xl border 
                     border-border 
                     bg-background 
-                    shadow-2xl flex 
+                    flex 
                     items-center 
                     justify-center">
                 {video ? (
@@ -284,13 +284,13 @@ export function LobbyPreview({
                             >
                             <VideoOff className="w-6 h-6" />
                         </div>
-                        <p className="text-xs font-mono">CAMERA_STREAM_MUTED</p>
+                        <p className="text-xs font-label">CAMERA_STREAM_MUTED</p>
                     </div>
                 )}
 
                 {/* Overlay Badges */}
                 <div className="absolute top-4 left-4 flex items-center gap-2">
-                    <span className="px-2.5 py-1 rounded bg-background/80 backdrop-blur-md border border-border text-foreground text-[11px] font-mono">
+                    <span className="px-2.5 py-1 rounded bg-background/80 backdrop-blur-md border border-border text-foreground text-[11px] font-label">
                         {username.trim() || "Local Participant"}
                     </span>
                 </div>
@@ -308,12 +308,12 @@ export function LobbyPreview({
                         flex items-center 
                         gap-2"
                     >
-                    <div className="text-[10px] font-mono text-muted">MIC</div>
+                    <div className="text-[10px] font-label text-muted">MIC</div>
                     <WaveformPreview
                         bars={18}
                         height={16}
-                        activeColor={audio ? "#10B981" : "#8B8D90"}
-                        inactiveColor="#2E3033"
+                        activeColor={audio ? "var(--color-success)" : "#8B8D90"}
+                        inactiveColor="var(--color-border-strong)"
                         progress={audio ? 1 : 0}
                         audioLevel={audio ? audioLevel : 0}
                     />
@@ -325,46 +325,46 @@ export function LobbyPreview({
                 <button
                     type="button"
                     onClick={() => setAudio((enabled) => !enabled)}
-                    className={`inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-xs font-mono border transition-all cursor-pointer ${
+                    className={`inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-xs font-label border transition-all cursor-pointer ${
                         audio
-                            ? "border-[#2E3033] bg-[#1A1B1D] text-[#F2F1ED] hover:bg-[#242628]"
-                            : "border-[#EF4444]/40 bg-[#EF4444]/15 text-[#EF4444]"
+                            ? "border-border bg-surface text-foreground hover:bg-surface-hover"
+                            : "border-rec/40 bg-rec/15 text-rec"
                     }`}
                 >
-                    {audio ? <Mic className="h-4 w-4 text-emerald-400" /> : <MicOff className="h-4 w-4" />}
+                    {audio ? <Mic className="h-4 w-4 text-success" /> : <MicOff className="h-4 w-4" />}
                     <span>{audio ? "MUTE MIC" : "UNMUTE MIC"}</span>
                 </button>
 
                 <button
                     type="button"
                     onClick={() => setVideo((enabled) => !enabled)}
-                    className={`inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-xs font-mono border transition-all cursor-pointer ${
+                    className={`inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-xs font-label border transition-all cursor-pointer ${
                         video
-                            ? "border-[#2E3033] bg-[#1A1B1D] text-[#F2F1ED] hover:bg-[#242628]"
-                            : "border-[#EF4444]/40 bg-[#EF4444]/15 text-[#EF4444]"
+                            ? "border-border bg-surface text-foreground hover:bg-surface-hover"
+                            : "border-rec/40 bg-rec/15 text-rec"
                     }`}
                 >
-                    {video ? <Video className="h-4 w-4 text-emerald-400" /> : <VideoOff className="h-4 w-4" />}
+                    {video ? <Video className="h-4 w-4 text-success" /> : <VideoOff className="h-4 w-4" />}
                     <span>{video ? "DISABLE CAM" : "ENABLE CAM"}</span>
                 </button>
             </div>
 
             {/* Device Selectors Card */}
-            <div className="p-5 rounded-2xl border border-[#2E3033] bg-[#1A1B1D] space-y-4 shadow-xl">
-                <div className="flex items-center gap-2 pb-2 border-b border-[#2E3033]">
-                    <Settings2 className="w-3.5 h-3.5 text-[#FA5089]" />
-                    <span className="text-xs font-mono text-[#F2F1ED] uppercase tracking-wider">Audio & Video Routing</span>
+            <div className="p-5 rounded-2xl border border-border bg-surface space-y-4">
+                <div className="flex items-center gap-2 pb-2 border-b border-border">
+                    <Settings2 className="w-3.5 h-3.5 text-primary-ink" />
+                    <span className="text-xs font-label text-foreground uppercase tracking-wider">Audio & Video Routing</span>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     {/* Camera Dropdown */}
                     <div className="space-y-1.5">
-                        <label className="text-[11px] font-mono text-[#8B8D90] flex items-center justify-between">
+                        <label className="text-[11px] font-label text-muted flex items-center justify-between">
                             <span className="flex items-center gap-1.5">
-                                <Video className="w-3 h-3 text-[#FA5089]" />
+                                <Video className="w-3 h-3 text-primary-ink" />
                                 Camera Source
                             </span>
-                            {!video && <span className="text-[10px] text-[#EF4444] font-mono">OFF</span>}
+                            {!video && <span className="text-[10px] text-rec font-label">OFF</span>}
                         </label>
                         <div className="relative">
                             <select
@@ -383,9 +383,9 @@ export function LobbyPreview({
                                     border-border 
                                     rounded-lg text-xs 
                                     text-foreground 
-                                    font-mono
+                                    font-label
                                     outline-none 
-                                    focus:border-[#FA5089] 
+                                    focus:border-primary 
                                     transition-colors 
                                     cursor-pointer 
                                     disabled:opacity-40 
@@ -403,7 +403,7 @@ export function LobbyPreview({
                             </select>
                             <ChevronDown 
                                 className="w-3.5 h-3.5 
-                                    text-[#8B8D90] 
+                                    text-muted 
                                     absolute right-2.5 
                                     top-1/2 
                                     -translate-y-1/2 
@@ -414,12 +414,12 @@ export function LobbyPreview({
 
                     {/* Microphone Dropdown */}
                     <div className="space-y-1.5">
-                        <label className="text-[11px] font-mono text-[#8B8D90] flex items-center justify-between">
+                        <label className="text-[11px] font-label text-muted flex items-center justify-between">
                             <span className="flex items-center gap-1.5">
-                                <Mic className="w-3 h-3 text-[#FA5089]" />
+                                <Mic className="w-3 h-3 text-primary-ink" />
                                 Microphone (48kHz)
                             </span>
-                            {!audio && <span className="text-[10px] text-[#EF4444] font-mono">MUTED</span>}
+                            {!audio && <span className="text-[10px] text-rec font-label">MUTED</span>}
                         </label>
                         <div className="relative">
                             <select
@@ -432,15 +432,15 @@ export function LobbyPreview({
                                 className="w-full 
                                     appearance-none 
                                     px-3 py-2 pr-8 
-                                    bg-[#131415] 
+                                    bg-background 
                                     border 
-                                    border-[#2E3033] 
+                                    border-border 
                                     rounded-lg 
                                     text-xs 
-                                    text-[#F2F1ED] 
-                                    font-mono
+                                    text-foreground 
+                                    font-label
                                     outline-none 
-                                    focus:border-[#FA5089] 
+                                    focus:border-primary 
                                     transition-colors 
                                     cursor-pointer 
                                     disabled:opacity-40 
@@ -458,7 +458,7 @@ export function LobbyPreview({
                             </select>
                             <ChevronDown 
                             className="w-3.5 h-3.5 
-                                text-[#8B8D90] 
+                                text-muted 
                                 absolute 
                                 right-2.5 top-1/2 
                                 -translate-y-1/2 
@@ -470,11 +470,11 @@ export function LobbyPreview({
             </div>
 
             {/* Display Name Input & Submit Card */}
-            <div className="p-6 rounded-2xl border border-[#2E3033] bg-[#1A1B1D] space-y-4 shadow-xl">
+            <div className="p-6 rounded-2xl border border-border bg-surface space-y-4">
                 <div className="space-y-1.5">
-                    <label className="text-xs font-mono text-[#8B8D90] flex items-center justify-between">
+                    <label className="text-xs font-label text-muted flex items-center justify-between">
                         <span>CREATOR_CALLSIGN</span>
-                        <span className="text-[10px] text-[#8B8D90]">
+                        <span className="text-[10px] text-muted">
                             Visible to all studio peers
                         </span>
                     </label>
@@ -483,7 +483,7 @@ export function LobbyPreview({
                         onChange={(e) => setUsername(e.target.value)}
                         placeholder="e.g. Alex Rivers"
                         autoFocus
-                        className="w-full px-3.5 py-2.5 bg-[#131415] border border-[#2E3033] rounded-lg text-sm text-[#F2F1ED] font-mono placeholder:text-[#8B8D90]/50 outline-none focus:border-[#FA5089] transition-colors"
+                        className="w-full px-3.5 py-2.5 bg-background border border-border rounded-lg text-sm text-foreground font-label placeholder:text-muted/50 outline-none focus:border-primary transition-colors"
                     />
                 </div>
 
@@ -491,12 +491,12 @@ export function LobbyPreview({
                     type="button"
                     disabled={isJoining}
                     onClick={handleJoin}
-                    className="w-full py-3.5 bg-[#FA5089] hover:bg-[#E03F74] text-white font-medium text-xs rounded-lg transition-all flex items-center justify-center gap-2 shadow-sm shadow-[#FA5089]/20 disabled:cursor-not-allowed disabled:opacity-40 cursor-pointer"
+                    className="w-full py-3.5 bg-primary hover:bg-primary-hover text-white font-medium text-xs rounded-lg transition-all flex items-center justify-center gap-2 disabled:cursor-not-allowed disabled:opacity-40 cursor-pointer"
                 >
                     {isJoining ? (
                         <div className="flex items-center gap-2">
                             <div className="w-3.5 h-3.5 border-2 border-white border-t-transparent rounded-full animate-spin" />
-                            <span className="font-mono">INITIALIZING_PEER_CONNECTION...</span>
+                            <span className="font-label">INITIALIZING_PEER_CONNECTION...</span>
                         </div>
                     ) : (
                         <div className="flex items-center gap-2">
