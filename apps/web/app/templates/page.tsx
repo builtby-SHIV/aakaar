@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { TemplatesView } from "../../components/templates";
-import { redirect } from "next/navigation";
-import { auth } from "../auth";
+import { requireUser } from "../../lib/require-user";
 
 export const metadata: Metadata = {
     title: "Layout Templates | Aakaar",
@@ -10,7 +9,6 @@ export const metadata: Metadata = {
 };
 
 export default async function TemplatesPage() {
-    const session = await auth();
-        if (!session?.user) redirect("/login");
+    await requireUser("/templates");
     return <TemplatesView />;
 }

@@ -71,14 +71,14 @@ export function VideoMeetRoomView() {
     if (!token || !effectiveServerUrl) return null;
 
     return (
-        <div className="h-screen w-screen bg-background text-foreground flex flex-col justify-between overflow-hidden select-none">
+        <div className="h-dvh w-full bg-background text-foreground flex flex-col justify-between overflow-hidden select-none">
         {/* Top Minimal Chrome Bar */}
         <header className="h-12 px-6 border-b border-border bg-surface flex items-center justify-between z-30 shrink-0">
             <div className="flex items-center gap-3">
                 <button
                     type="button"
                     onClick={() => handleDisconnected()}
-                    className="text-xs text-muted hover:text-white flex items-center gap-1.5 transition-colors cursor-pointer"
+                    className="text-xs text-muted hover:text-foreground flex items-center gap-1.5 transition-colors cursor-pointer"
                 >
                     <ArrowLeft className="w-3.5 h-3.5" />
                     <span>Leave</span>
@@ -87,10 +87,10 @@ export function VideoMeetRoomView() {
                 <div className="h-3 w-px bg-border" />
 
                 <div className="flex items-center gap-2">
-                    <span className="font-medium text-xs text-white">
+                    <span className="font-medium text-xs text-foreground">
                         {projectName ? `${projectName} (#${activeRoom})` : `Room #${activeRoom}`}
                     </span>
-                    <span className="text-[10px] font-mono text-emerald-400 bg-emerald-950/50 px-1.5 py-0.5 rounded border border-emerald-500/20">
+                    <span className="text-[10px] font-label text-success bg-success/10 px-1.5 py-0.5 rounded border border-success/25">
                         LiveKit Connected
                     </span>
                 </div>
@@ -101,7 +101,7 @@ export function VideoMeetRoomView() {
                 <button
                     type="button"
                     onClick={() => setIsShareModalOpen(true)}
-                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-[#FA5089]/10 text-[#FA5089] hover:bg-[#FA5089]/20 border border-[#FA5089]/30 transition-colors cursor-pointer"
+                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-primary/10 text-primary-ink hover:bg-primary/20 border border-primary/30 transition-colors cursor-pointer"
                     title="Invite guest via shareable link"
                 >
                     <Share2 className="w-3.5 h-3.5" />
@@ -114,7 +114,7 @@ export function VideoMeetRoomView() {
                 <button
                     type="button"
                     onClick={() => setIsInfoDialogOpen(true)}
-                    className="p-1.5 rounded-lg text-muted hover:text-white hover:bg-surface-hover transition-colors cursor-pointer"
+                    className="p-1.5 rounded-lg text-muted hover:text-foreground hover:bg-surface-hover transition-colors cursor-pointer"
                     title="Recording Information"
                     aria-label="Recording Information"
                 >
@@ -133,7 +133,7 @@ export function VideoMeetRoomView() {
                 video={videoEnabled}
                 onDisconnected={handleDisconnected}
                 data-lk-theme="default"
-                className="h-full w-full"
+                className="theme-dark h-full w-full"
             >
                 <VideoConference />
                 <RoomAudioRenderer />
@@ -154,21 +154,21 @@ export function VideoMeetRoomView() {
                 onClick={() => setIsInfoDialogOpen(false)}
             >
                 <div
-                    className="relative w-full max-w-md bg-surface border border-border rounded-xl shadow-2xl p-6 text-foreground space-y-4"
+                    className="relative w-full max-w-md bg-surface border border-border rounded-xl p-6 text-foreground space-y-4"
                     onClick={(e) => e.stopPropagation()}
                 >
                     {/* Header */}
                     <div className="flex items-center justify-between pb-3 border-b border-border">
                         <div className="flex items-center gap-2">
-                            <Info className="w-4 h-4 text-emerald-400" />
-                            <h2 className="text-sm font-semibold tracking-wide">
+                            <Info className="w-4 h-4 text-success" />
+                            <h2 className="text-sm font-display tracking-wide">
                                 Important Recording Information
                             </h2>
                         </div>
                         <button
                             type="button"
                             onClick={() => setIsInfoDialogOpen(false)}
-                            className="p-1 rounded-md text-muted hover:text-white hover:bg-surface-hover transition-colors cursor-pointer"
+                            className="p-1 rounded-md text-muted hover:text-foreground hover:bg-surface-hover transition-colors cursor-pointer"
                             aria-label="Close dialog"
                         >
                             <X className="w-4 h-4" />
@@ -192,7 +192,7 @@ export function VideoMeetRoomView() {
                         <button
                             type="button"
                             onClick={() => setIsInfoDialogOpen(false)}
-                            className="px-4 py-2 bg-surface-hover hover:bg-border text-xs font-medium rounded-lg text-white transition-colors cursor-pointer"
+                            className="px-4 py-2 bg-surface-hover hover:bg-border text-xs font-medium rounded-full text-foreground transition-colors cursor-pointer"
                         >
                             Understood
                         </button>

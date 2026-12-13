@@ -1,10 +1,10 @@
-// apps/web/trpc/routers/project-access.ts
 import { and, eq, or } from "drizzle-orm";
 import { withDb } from "@repo/lib/safe-db";
-import { db, projects, projectParticipants } from "@repo/database";
+import { db, projects, projectParticipants, videos } from "@repo/database";
 import { ForbiddenError } from "@repo/lib/errors";
 
-export async function assertProjectAccess(projectId: number, userId: string) {
+/** True for the project's owner and for anyone who joined it. */
+export async function hasProjectAccess(projectId: number, userId: string): Promise<boolean> {
     const result = await withDb(() =>
         db
             .select({ id: projects.id })
@@ -27,7 +27,24 @@ export async function assertProjectAccess(projectId: number, userId: string) {
             )
             .limit(1),
     );
+    return result.length > 0;
+}
 
-    if (result.length === 0)
-        throw new ForbiddenError("project");
+export async function assertProjectAccess(projectId: number, userId: string) {
+    if (!(await hasProjectAccess(projectId, userId)))
+        throw new ForbiddenError("You don't have access to this project");
+}
+
+/** Anyone in the video's project may use it. Returns that project's id. */
+export async function assertVideoAccess(videoId: number, userId: string) {
+    const [video] = await withDb(() =>
+        db
+            .select({ projectId: videos.projectId })
+            .from(videos)
+            .where(eq(videos.id, videoId))
+            .limit(1),
+    );
+    if (!video || !(await hasProjectAccess(video.projectId, userId)))
+        throw new ForbiddenError("You don't have access to this recording");
+    return video;
 }

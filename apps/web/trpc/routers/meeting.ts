@@ -3,16 +3,18 @@ import { z } from "zod";
 import { ENV } from "../../lib/env";
 import { createTRPCRouter, protectedProcedure } from "../init";
 import { ExternalServiceError } from "@repo/lib/errors";
+import { assertProjectAccess } from "./assertproject-access";
 
 export const meetingRouter = createTRPCRouter({
     getToken: protectedProcedure
         .input(
             z.object({
-                roomName: z.string().min(1).nonoptional(),
-                participantName: z.string().min(1).nonoptional(),
+                projectId: z.number().int().positive(),
+                participantName: z.string().trim().min(1).max(100),
             }),
         )
-        .mutation(async ({ input }) => {
+        .mutation(async ({ input, ctx }) => {
+            await assertProjectAccess(input.projectId, ctx.session.user.id);
             try {
                 if (!ENV.LIVEKIT_API_KEY || !ENV.LIVEKIT_API_SECRET) {
                     throw new ExternalServiceError("LiveKit", {
@@ -24,12 +26,14 @@ export const meetingRouter = createTRPCRouter({
                     ENV.LIVEKIT_API_KEY,
                     ENV.LIVEKIT_API_SECRET,
                     {
-                        identity: input.participantName,
+                        // LiveKit removes whoever already uses an identity, so it can't be a typed-in name.
+                        identity: ctx.session.user.id,
+                        name: input.participantName,
                     },
                 );
                 token.addGrant({
                     roomJoin: true,
-                    room: input.roomName,
+                    room: String(input.projectId),
                     canPublish: true,
                     canSubscribe: true,
                 });

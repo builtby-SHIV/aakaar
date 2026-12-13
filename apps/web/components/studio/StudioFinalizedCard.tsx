@@ -14,43 +14,43 @@ export const StudioFinalizedCard: React.FC<StudioFinalizedCardProps> = ({
   formatTimer,
 }) => {
   return (
-    <div className="max-w-xl w-full bg-[#1A1B1D] text-[#F2F1ED] border border-[#2E3033] rounded-2xl p-8 space-y-8 shadow-2xl animate-fade">
+    <div className="max-w-xl w-full bg-surface text-foreground border border-border rounded-2xl p-8 space-y-8 animate-fade">
       <div className="space-y-2">
-        <span className="text-[11px] uppercase tracking-widest font-mono text-emerald-400 flex items-center gap-1.5">
+        <span className="text-[11px] uppercase tracking-widest font-label text-success flex items-center gap-1.5">
           <CheckCircle2 className="w-3.5 h-3.5" />
           <span>Recording Finalized</span>
         </span>
-        <h2 className="text-3xl font-normal tracking-tight text-[#F2F1ED]">
+        <h2 className="text-5xl leading-none font-display text-foreground">
           Your recording is ready.
         </h2>
-        <p className="text-sm text-[#8B8D90] leading-relaxed">
+        <p className="text-sm text-muted leading-relaxed">
           All host and guest streams are aligned. Open the editor to refine
           layouts, burn captions, and export without leaving your browser.
         </p>
       </div>
 
       {/* Multitrack Diagnostics */}
-      <div className="grid grid-cols-3 gap-3 p-4 rounded-xl bg-[#131415] border border-[#2E3033] text-xs">
+      <div className="grid grid-cols-3 gap-3 p-4 rounded-xl bg-background border border-border text-xs">
         <div className="space-y-1">
-          <span className="text-[#8B8D90] font-mono">Host Stream</span>
-          <div className="font-medium text-[#F2F1ED]">1080p 60fps</div>
-          <div className="text-[11px] text-[#8B8D90] font-mono">
+          <span className="text-muted font-label">Host Stream</span>
+          <div className="font-medium text-foreground">1080p 60fps</div>
+          <div className="text-[11px] text-muted font-label">
             {formatTimer(seconds)}
           </div>
         </div>
 
         <div className="space-y-1">
-          <span className="text-[#8B8D90] font-mono">Guest Stream</span>
-          <div className="font-medium text-[#F2F1ED]">1080p 60fps</div>
-          <div className="text-[11px] text-[#8B8D90] font-mono">
+          <span className="text-muted font-label">Guest Stream</span>
+          <div className="font-medium text-foreground">1080p 60fps</div>
+          <div className="text-[11px] text-muted font-label">
             {formatTimer(seconds)}
           </div>
         </div>
 
         <div className="space-y-1">
-          <span className="text-[#8B8D90] font-mono">Master Audio</span>
-          <div className="font-medium text-[#F2F1ED]">48 kHz WAV</div>
-          <div className="text-[11px] text-emerald-400 font-mono">Synced 0ms</div>
+          <span className="text-muted font-label">Master Audio</span>
+          <div className="font-medium text-foreground">48 kHz WAV</div>
+          <div className="text-[11px] text-success font-label">Synced 0ms</div>
         </div>
       </div>
 
@@ -58,14 +58,14 @@ export const StudioFinalizedCard: React.FC<StudioFinalizedCardProps> = ({
       <div className="flex items-center justify-between pt-2">
         <Link
           href="/dashboard"
-          className="text-xs font-medium text-[#8B8D90] hover:text-[#F2F1ED] transition-colors"
+          className="text-xs font-medium text-muted hover:text-foreground transition-colors"
         >
           Back to Dashboard
         </Link>
 
         <Link
           href={`/editor/${roomId}`}
-          className="px-6 py-3 bg-[#FA5089] text-white rounded-lg font-medium text-xs hover:bg-[#E8457B] transition-all flex items-center gap-2 shadow-sm"
+          className="px-6 py-3 bg-primary text-white rounded-full font-medium text-xs hover:bg-primary-hover transition-all flex items-center gap-2"
         >
           <span>Open In-Browser Editor</span>
           <ArrowRight className="w-4 h-4" />

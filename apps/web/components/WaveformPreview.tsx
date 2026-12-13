@@ -16,8 +16,8 @@ interface WaveformPreviewProps {
 export function WaveformPreview({
   bars = 40,
   height = 28,
-  activeColor = "#FA5089",
-  inactiveColor = "#2E3033",
+  activeColor = "var(--color-primary)",
+  inactiveColor = "var(--color-border-strong)",
   progress = 0.45,
   audioLevel,
   animated = false,

@@ -1,8 +1,8 @@
 "use client";
 
-import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
 import { Logo } from "./Logo";
 import LogOut from "./LogOut";
 
@@ -10,118 +10,96 @@ interface NavbarProps {
   mode?: "landing" | "app";
 }
 
+const LANDING_LINKS = [
+  { href: "#demo", label: "Editor" },
+  { href: "#workflow", label: "How it works" },
+  { href: "#formats", label: "Templates" },
+];
+
+const APP_LINKS = [
+  { href: "/dashboard", label: "Projects" },
+  { href: "/brand", label: "Brand kit" },
+  { href: "/templates", label: "Templates" },
+];
+
 export function Navbar({ mode = "landing" }: NavbarProps) {
   const pathname = usePathname();
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  const landing = mode === "landing";
+  const links = landing ? LANDING_LINKS : APP_LINKS;
 
   return (
-    <header className="w-full border-b border-[#2E3033] bg-[#131415]/85 backdrop-blur-md sticky top-0 z-50 transition-colors">
-      <div className="max-w-7xl mx-auto px-6 h-14 flex items-center justify-between">
-        {/* Brand Logo & System Status Badge */}
-        <div className="flex items-center gap-4">
-          <Logo size="md" showTagline={mode === "landing"} href="/" />
-          <div className="hidden lg:flex items-center gap-1.5 px-2 py-0.5 rounded bg-[#1A1B1D] border border-[#2E3033] text-[10px] font-mono text-[#8B8D90]">
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-            <span>WEBRTC 48KHZ · LIVE</span>
-          </div>
+    <header
+      className={`sticky top-0 z-50 w-full border-b backdrop-blur-md transition-colors duration-200 ${
+        landing ? "theme-dark !bg-ink/85" : "bg-background/85"
+      } ${scrolled ? "border-border" : "border-transparent"}`}
+    >
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-6 px-5 sm:px-8">
+        <Logo size="md" href="/" />
+
+        <nav aria-label="Main" className="hidden md:flex items-center gap-7 text-sm">
+          {links.map(({ href, label }) => {
+            const active = !landing && pathname === href;
+            return (
+              <Link
+                key={href}
+                href={href}
+                aria-current={active ? "page" : undefined}
+                className={`whitespace-nowrap transition-colors duration-150 ${
+                  active ? "text-foreground" : "text-muted hover:text-foreground"
+                }`}
+              >
+                {label}
+              </Link>
+            );
+          })}
+        </nav>
+
+        <div className="flex items-center gap-2">
+          {landing ? (
+            <Link
+              href="/login"
+              className="hidden sm:inline-flex h-10 items-center px-3 text-sm text-muted transition-colors hover:text-foreground"
+            >
+              Sign in
+            </Link>
+          ) : (
+            <LogOut variant="navbar" />
+          )}
+          <Link
+            href={landing ? "/video-meet" : "/dashboard"}
+            className={`${landing ? "inline-flex" : "hidden sm:inline-flex"} h-10 items-center rounded-xl bg-primary px-4 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary-hover`}
+          >
+            {landing ? "Start recording" : "New studio"}
+          </Link>
         </div>
-
-        {mode === "landing" ? (
-          <>
-            {/* Minimal Nav Links */}
-            <nav className="hidden md:flex items-center gap-7 text-xs font-medium tracking-wide text-[#8B8D90]">
-              <Link
-                href="#demo"
-                className="hover:text-[#F2F1ED] transition-colors"
-              >
-                Interactive Demo
-              </Link>
-              <Link
-                href="#workflow"
-                className="hover:text-[#F2F1ED] transition-colors"
-              >
-                Architecture
-              </Link>
-              <Link
-                href="#features"
-                className="hover:text-[#F2F1ED] transition-colors"
-              >
-                Engine Specs
-              </Link>
-              <Link
-                href="#performance"
-                className="hover:text-[#F2F1ED] transition-colors"
-              >
-                Benchmarks
-              </Link>
-            </nav>
-
-            {/* CTAs */}
-            <div className="flex items-center gap-3">
-              <Link
-                href="/login"
-                className="text-xs font-medium text-[#8B8D90] hover:text-[#F2F1ED] px-3 py-1.5 transition-colors hidden sm:block font-mono"
-              >
-                Sign in
-              </Link>
-              <Link
-                href="/video-meet"
-                className="text-xs font-medium bg-[#FA5089] hover:bg-[#E03F74] text-white px-3.5 py-1.5 rounded-md transition-all flex items-center gap-1.5 shadow-sm shadow-[#FA5089]/20"
-              >
-                <span>Start recording</span>
-                <ArrowUpRight className="w-3.5 h-3.5 opacity-80" />
-              </Link>
-            </div>
-          </>
-        ) : (
-          <>
-            {/* App Nav Links */}
-            <nav className="flex items-center gap-6 text-xs">
-              <Link
-                href="/dashboard"
-                className={`font-medium transition-colors ${
-                  pathname === "/dashboard"
-                    ? "text-[#F2F1ED] border-b-2 border-[#FA5089] pb-0.5"
-                    : "text-[#8B8D90] hover:text-[#F2F1ED]"
-                }`}
-              >
-                Projects
-              </Link>
-              <Link
-                href="/brand"
-                className={`font-medium transition-colors ${
-                  pathname === "/brand"
-                    ? "text-[#F2F1ED] border-b-2 border-[#FA5089] pb-0.5"
-                    : "text-[#8B8D90] hover:text-[#F2F1ED]"
-                }`}
-              >
-                Brand Kit
-              </Link>
-              <Link
-                href="/templates"
-                className={`font-medium transition-colors ${
-                  pathname === "/templates"
-                    ? "text-[#F2F1ED] border-b-2 border-[#FA5089] pb-0.5"
-                    : "text-[#8B8D90] hover:text-[#F2F1ED]"
-                }`}
-              >
-                Templates
-              </Link>
-            </nav>
-
-            {/* Quick Action */}
-            <div className="flex items-center gap-3">
-              <LogOut variant="navbar" />
-              <Link
-                href="/dashboard"
-                className="text-xs font-medium bg-[#1A1B1D] border border-[#2E3033] hover:border-[#FA5089] text-[#F2F1ED] px-3 py-1.5 rounded-md transition-all flex items-center gap-2"
-              >
-                <div className="w-2 h-2 rounded-full bg-[#EF4444] animate-rec-pulse" />
-                <span className="font-mono text-[11px]">New Studio</span>
-              </Link>
-            </div>
-          </>
-        )}
       </div>
+
+      {!landing && (
+        <nav aria-label="Main" className="md:hidden flex h-11 items-center gap-6 overflow-x-auto px-5 text-sm">
+          {links.map(({ href, label }) => {
+            const active = pathname === href;
+            return (
+              <Link
+                key={href}
+                href={href}
+                aria-current={active ? "page" : undefined}
+                className={`whitespace-nowrap ${active ? "text-foreground font-medium" : "text-muted hover:text-foreground"}`}
+              >
+                {label}
+              </Link>
+            );
+          })}
+        </nav>
+      )}
     </header>
   );
 }

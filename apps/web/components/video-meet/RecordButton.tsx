@@ -57,24 +57,16 @@ export function RecordButton({ onStart, onStop, projectId }: RecordButtonProps) 
             .createChunk
             .mutationOptions()
     );
-    const updateChunkMetaData = useMutation(
+    const finalizeRecording = useMutation(
         trpc
             .video
-            .updateChunkMetaData
-            .mutationOptions()
-    );
-    const publishJob = useMutation(
-        trpc
-            .video
-            .produceVideoJob
-            .mutationOptions()
+            .finalizeRecording
+            .mutationOptions({ retry: 5 })
     );
     
     const getUploadUrl = useCallback(async (e: BlobEvent, chunkIndex: number) => {
         try {
             const url = await uploadUrl.mutateAsync({
-                userId: session?.user?.id || "",
-                projectId,
                 videoId: videoId.current!,
                 chunkIndex,
                 mimeType: e.data.type
@@ -85,7 +77,7 @@ export function RecordButton({ onStart, onStop, projectId }: RecordButtonProps) 
         catch(e) {
             console.error("Upload URL generation failed" + e);
         }
-    }, [projectId, session?.user?.id, uploadUrl]);
+    }, [uploadUrl]);
         
     const uploadChunk = useCallback(async (e: BlobEvent, currIndex: number, retriesLeft = 5) => {
         try {
@@ -108,7 +100,6 @@ export function RecordButton({ onStart, onStop, projectId }: RecordButtonProps) 
                     await addChunk.mutateAsync({
                         videoId: videoId.current!,
                         chunkIndex: currIndex,
-                        r2Key: data.r2Key,
                         byteSize: e.data.size
                     });
                 }
@@ -173,15 +164,10 @@ export function RecordButton({ onStart, onStop, projectId }: RecordButtonProps) 
             if (mediaRecorder.current && mediaRecorder.current.state !== 'inactive') {
                 mediaRecorder.current.onstop = async () => {
                     await Promise.all([...pendingUploads.current]);
-                    updateChunkMetaData.mutate({
+                    finalizeRecording.mutate({
                         videoId: videoId.current!,
                         projectId,
                         expectedChunks: chunkIndex.current,
-                        status: "pending_stitch"
-                    });
-                    publishJob.mutate({
-                        projectId: projectId, 
-                        videoId: videoId.current!
                     });
                     setIsRecording(false);
                     console.log(isRecording);
@@ -246,8 +232,6 @@ export function RecordButton({ onStart, onStop, projectId }: RecordButtonProps) 
             await createVideo.mutateAsync({
                 name: `${session?.user?.name}/${projectName}/${Date.now()}`,
                 projectId,
-                status: 'recording',
-                expectedChunks: 0
             });
         }
         catch(e) {
@@ -277,18 +261,18 @@ export function RecordButton({ onStart, onStop, projectId }: RecordButtonProps) 
             onClick={handleToggleRecording}
             className={`flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-medium transition-all cursor-pointer ${
                 isRecording
-                    ? "bg-red-950/60 text-red-200 hover:bg-red-900/60 border border-red-500/30"
+                    ? "bg-rec/10 text-rec hover:bg-rec/15 border border-rec/30"
                     : "bg-surface-hover text-foreground hover:bg-border border border-border-strong"
             }`}
         >
             {isRecording ? (
                 <>
-                    <Square className="w-2.5 h-2.5 fill-red-400 text-red-400" />
+                    <Square className="w-2.5 h-2.5 fill-red-400 text-rec" />
                     <span>Stop Recording</span>
                 </>
             ) : (
                 <>
-                    <Circle className="w-2.5 h-2.5 fill-red-500 text-red-500" />
+                    <Circle className="w-2.5 h-2.5 fill-red-500 text-rec" />
                     <span>Start Recording</span>
                 </>
             )}
