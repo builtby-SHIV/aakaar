@@ -1,77 +1,125 @@
 # Aakaar
 
-A local podcast recording platform for creators paired with an in-browser lightweight video editor. **Aakaar** is an all-in-one studio to host, record, edit, and export high-quality content—without ever leaving your browser.
+A podcast recording studio that runs in the browser. Invite guests with a link, record everyone's camera and microphone on their own device, and get a separate video file for each person.
 
----
+## What works today
 
-## ✨ Features
+- **Live rooms:** video calls for hosts and guests, powered by LiveKit.
+- **Local recording:** each person's camera and microphone are recorded in their own browser, so call quality doesn't affect the recording. It uploads in 10-second chunks while you record.
+- **Processing:** a background worker joins the chunks into one video per person, without re-encoding.
+- **Recordings page:** everyone in a project can watch and download its recordings.
+- **Access control:** sign in with Google. Only a project's members, or people with its invite link, can open it.
 
-- 🎙️ **Local Studio Recording**: Record high-fidelity, multitrack audio & video locally on each participant's device to avoid internet dropouts and compression artifacts.
-- ✂️ **In-Browser Video Editor**: Built-in lightweight editor to trim, slice, and assemble recorded tracks right inside the browser.
-- 🌐 **All-in-One Workflow**: Host video meetings, record episodes, edit footage, and export finished files in a unified web experience.
-- ⚡ **Modern Monorepo Architecture**: Powered by Turborepo, Next.js, LiveKit, tRPC, and Bun/Node.
+**In progress:** the video editor and its export are a preview with demo data. They don't edit or export your recordings yet.
 
----
+## How a recording is processed
 
-## 📁 Repository Structure
-
-```tree
-├── apps/
-│   ├── web/           # Next.js frontend (Studio UI, PreJoin lobby, Video Editor)
-│   └── video-worker/  # Joins recorded chunks into one video (RabbitMQ + ffmpeg)
-├── packages/
-│   ├── api/           # Shared tRPC routers and API contracts
-│   ├── ui/            # Shared React UI components
-│   ├── lib/           # Shared utilities and helpers
-│   ├── typescript-config/ # Shared TypeScript configs
-│   └── eslint-config/     # Shared ESLint rules
+```
+browser ──► chunks ──► Cloudflare R2
+   │
+   └─ recording ends ──► web app ──► Postgres (saves the job)
+                                └──► RabbitMQ ──► video worker ──► finished video in R2
 ```
 
----
+If RabbitMQ is down, the job is still in Postgres and the worker picks it up later. The [video worker README](apps/video-worker/README.md) covers retries, crashes and deployment.
 
-## 🚀 Getting Started
+## Project structure
 
-### Prerequisites
+```
+├── apps/
+│   ├── web/                # Next.js app: pages, studio, editor, tRPC API
+│   └── video-worker/       # Joins recorded chunks into one video (RabbitMQ + ffmpeg)
+└── packages/
+    ├── database/           # Drizzle schema and Postgres client
+    ├── lib/                # Shared errors, helpers and queue names
+    ├── ui/                 # Shared React components
+    ├── eslint-config/      # Shared ESLint rules
+    └── typescript-config/  # Shared TypeScript settings
+```
 
-- [Bun](https://bun.sh/) (v1.3+ recommended) or [Node.js](https://nodejs.org/) (v18+)
-- LiveKit Server credentials (`LIVEKIT_URL`, `LIVEKIT_API_KEY`, `LIVEKIT_API_SECRET`)
+## Getting started
 
-### 1. Installation
+You need:
+
+- [Bun](https://bun.sh/) 1.3.14 or newer
+- [ffmpeg](https://ffmpeg.org/) on your `PATH`, for the video worker
+- A [Neon](https://neon.com/) Postgres database
+- A [LiveKit](https://livekit.io/) project
+- A [Cloudflare R2](https://developers.cloudflare.com/r2/) bucket named `aakaar`, with a CORS rule that allows `PUT` from your site's address
+- A Google OAuth client with the redirect URL `http://localhost:3000/api/auth/callback/google`
+- A RabbitMQ server, either:
+  - **Hosted:** the free *RabbitMQ* plan (Little Lemur) on [CloudAMQP](https://www.cloudamqp.com/plans/). Don't pick LavinMQ, which is a different broker.
+  - **On Windows:** run `choco install rabbitmq` in an administrator terminal. Its address is `amqp://guest:guest@localhost:5672`.
+
+### 1. Install
 
 ```bash
 bun install
 ```
 
-### 2. Configure Environment Variables
+### 2. Add your settings
 
-Create a `.env` file in the root / relevant apps with your LiveKit credentials:
+There are three `.env` files. Git ignores them, so your secrets stay on your machine.
+
+**`apps/web/.env`**
 
 ```env
-LIVEKIT_URL=wss://your-livekit-url.livekit.cloud
-LIVEKIT_API_KEY=your_api_key
-LIVEKIT_API_SECRET=your_api_secret
-NEXT_PUBLIC_LIVEKIT_URL=wss://your-livekit-url.livekit.cloud
+DATABASE_URL=postgresql://...
+
+LIVEKIT_URL=wss://your-project.livekit.cloud
+LIVEKIT_API_KEY=
+LIVEKIT_API_SECRET=
+
+GOOGLE_CLIENT_ID=
+GOOGLE_CLIENT_SECRET=
+
+# At least 32 random characters. Changing it breaks existing invite links.
+AUTH_SECRET=
+
+# Cloudflare R2
+S3_API=https://your-account-id.r2.cloudflarestorage.com
+ACCESS_KEY_ID=
+SECRET_ACCESS_KEY=
+
+# Without this, recordings wait up to 30 minutes to be processed.
+RABBITMQ_URL=amqps://...
 ```
 
-### 3. Run Development Server
+**`apps/video-worker/.env`**
+
+Copy [`.env.example`](apps/video-worker/.env.example) and use the same values as above for `DATABASE_URL`, `S3_API`, `ACCESS_KEY_ID`, `SECRET_ACCESS_KEY` and `RABBITMQ_URL`.
+
+**`packages/database/.env`**
+
+```env
+DATABASE_URL=postgresql://...
+```
+
+### 3. Create the database tables
 
 ```bash
-bun dev
+cd packages/database
+bunx drizzle-kit push
 ```
 
-This starts the **Web App** at [http://localhost:3000](http://localhost:3000).
+Run this again whenever `schema.ts` changes.
 
-### 4. Run the Video Worker
+### 4. Start everything
 
-Needs [ffmpeg](https://ffmpeg.org/) on your `PATH` and a RabbitMQ server:
-
-- **Hosted:** create a free *RabbitMQ* instance (Little Lemur) on [CloudAMQP](https://www.cloudamqp.com/plans/) and copy its AMQP URL. Don't pick LavinMQ, which is a different broker.
-- **Or on Windows:** run `choco install rabbitmq` in an administrator terminal. It runs as a service at `amqp://guest:guest@localhost:5672`.
-
-Copy `apps/video-worker/.env.example` to `apps/video-worker/.env` and fill it in. Add the same `RABBITMQ_URL` to `apps/web/.env`, then:
+Run these from the project root, each in its own terminal:
 
 ```bash
-bun run worker
+bun dev          # web app on http://localhost:3000
+bun run worker   # video worker
 ```
 
-See [apps/video-worker/README.md](apps/video-worker/README.md) for how it works and how to deploy it.
+The worker is ready when it prints `[consumer] waiting for jobs`.
+
+## Other commands
+
+| Command | What it does |
+|---|---|
+| `bun run build` | Builds the web app for production |
+| `bun run lint` | Checks code style |
+| `bun run check-types` | Checks TypeScript types |
+| `bun run format` | Formats the code with Prettier |
