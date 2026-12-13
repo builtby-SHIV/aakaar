@@ -21,14 +21,12 @@ async function run(
     child.stdout.on("data", (data) => (stdout += data));
     child.stderr.on("data", (data) => (stderr = (stderr + data).slice(-4000)));
 
-    // Errors from reading the input, as opposed to ffmpeg closing its end of the pipe.
     let readError: unknown;
     async function* source() {
         try {
             yield* input;
         } catch (error) {
             readError = error;
-            // ffmpeg must not mistake what it got so far for the whole recording.
             kill();
             throw error;
         }
@@ -91,7 +89,6 @@ export async function stitch(
     jobSignal: AbortSignal,
 ) {
     const stalled = new AbortController();
-    // Also given to the download: killing ffmpeg alone would leave a hung download waiting forever.
     const signal = AbortSignal.any([jobSignal, stalled.signal]);
     let bytesRead = 0;
     let lastState = "";
