@@ -4,7 +4,6 @@ import { Readable } from "node:stream";
 import { pipeline } from "node:stream/promises";
 import { ENV } from "./env";
 
-/** Runs a program with `input` on stdin. Kills it when the signal aborts. */
 async function run(
     command: string,
     args: string[],
@@ -66,10 +65,6 @@ export interface Container {
     contentType: string;
 }
 
-/**
- * Chunks are always named .webm, but browsers may record H.264, HEVC or AAC, which WebM can't hold.
- * Those are written as MP4 instead. Only the first chunk has the header ffprobe needs.
- */
 export async function pickContainer(
     firstChunk: AsyncIterable<Buffer>,
     signal: AbortSignal,
@@ -89,7 +84,6 @@ export async function pickContainer(
         : { format: "mp4", contentType: "video/mp4" };
 }
 
-/** Joins the chunks without re-encoding, and stops ffmpeg if it gets stuck. */
 export async function stitch(
     openChunks: (signal: AbortSignal) => AsyncIterable<Buffer>,
     container: Container,
