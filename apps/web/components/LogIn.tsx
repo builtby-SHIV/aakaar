@@ -6,6 +6,8 @@ interface LogInProps {
     className?: string;
     label?: string;
     showIcon?: boolean;
+    /** Where to go after signing in. */
+    callbackUrl?: string;
 }
 
 function GoogleIcon({ className = "w-4 h-4" }: { className?: string }) {
@@ -41,10 +43,14 @@ export function LogIn({
     className = "",
     label,
     showIcon = true,
+    callbackUrl,
 }: LogInProps) {
+    const returnTo = callbackUrl && <input type="hidden" name="callbackUrl" value={callbackUrl} />;
+
     if (variant === "navbar") {
         return (
             <form action={googleLogIn} className="inline-flex">
+                {returnTo}
                 <button
                     type="submit"
                     name="action"
@@ -74,6 +80,7 @@ export function LogIn({
                 </div>
 
                 <form action={googleLogIn}>
+                    {returnTo}
                     <button
                         type="submit"
                         name="action"
@@ -91,6 +98,7 @@ export function LogIn({
     // Default "button" variant
     return (
         <form action={googleLogIn} className={`inline-block ${className}`}>
+            {returnTo}
             <button
                 type="submit"
                 name="action"

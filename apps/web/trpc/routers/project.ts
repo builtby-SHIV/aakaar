@@ -2,14 +2,23 @@ import { z } from "zod";
 import { createTRPCRouter, protectedProcedure } from "../init";
 import { db, projects, projectParticipants, users } from "@repo/database";
 import { withDb } from "@repo/lib/safe-db";
-import { ConflictError, NotFoundError } from "@repo/lib/errors";
+import { ConflictError, ForbiddenError, NotFoundError } from "@repo/lib/errors";
 import { eq, inArray } from "drizzle-orm";
+import { createInviteCode, isValidInvite } from "../../lib/invite";
+import { assertProjectAccess, hasProjectAccess } from "./assertproject-access";
+
+/** Members get in, and so does anyone holding the project's invite link. */
+async function assertMemberOrInvited(projectId: number, userId: string, invite?: string) {
+    if (isValidInvite(projectId, invite) || (await hasProjectAccess(projectId, userId)))
+        return;
+    throw new ForbiddenError("You need an invite link to open this project");
+}
 
 export const projectRouter = createTRPCRouter({
     create: protectedProcedure
         .input(
             z.object({
-                name: z.string().min(1, "Project name cannot be empty").trim(),
+                name: z.string().trim().min(1, "Project name cannot be empty").max(200),
             })
         )
         .mutation(async ({ input, ctx }) => {
@@ -20,7 +29,8 @@ export const projectRouter = createTRPCRouter({
                     .query
                     .projects
                     .findFirst({
-                        where: (projects, { eq }) => eq(projects.name, input.name)
+                        where: (projects, { and, eq }) =>
+                            and(eq(projects.name, input.name), eq(projects.userId, userId))
                     })
             );
 
@@ -43,14 +53,27 @@ export const projectRouter = createTRPCRouter({
             return newProjects[0];
         }),
 
-    joinMeeting: protectedProcedure
+    getInviteCode: protectedProcedure
         .input(
             z.object({
                 projectId: z.number().int().positive(),
             })
         )
+        .query(async ({ input, ctx }) => {
+            await assertProjectAccess(input.projectId, ctx.session.user.id);
+            return { invite: createInviteCode(input.projectId) };
+        }),
+
+    joinMeeting: protectedProcedure
+        .input(
+            z.object({
+                projectId: z.number().int().positive(),
+                invite: z.string().max(100).optional(),
+            })
+        )
         .mutation(async ({ input, ctx }) => {
             const userId = ctx.session.user.id as string;
+            await assertMemberOrInvited(input.projectId, userId, input.invite);
 
             // 1. Ensure project exists
             const existingProject = await withDb(() =>
@@ -85,9 +108,11 @@ export const projectRouter = createTRPCRouter({
         .input(
             z.object({
                 projectId: z.number().int().positive(),
+                invite: z.string().max(100).optional(),
             })
         )
-        .query(async ({ input }) => {
+        .query(async ({ input, ctx }) => {
+            await assertMemberOrInvited(input.projectId, ctx.session.user.id, input.invite);
             const result = await withDb(() =>
                 db
                     .select({
@@ -169,7 +194,6 @@ export const projectRouter = createTRPCRouter({
                     .select({
                         projectId: projectParticipants.projectId,
                         userName: users.name,
-                        userEmail: users.email,
                     })
                     .from(projectParticipants)
                     .innerJoin(users, eq(projectParticipants.userId, users.id))
@@ -180,7 +204,7 @@ export const projectRouter = createTRPCRouter({
             const participantsMap = new Map<number, string[]>();
             for (const item of participantsWithUsers) {
                 const list = participantsMap.get(item.projectId) || [];
-                const displayName = item.userName || item.userEmail || "Participant";
+                const displayName = item.userName || "Participant";
                 if (!list.includes(displayName))
                     list.push(displayName);
                 participantsMap.set(item.projectId, list);

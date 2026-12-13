@@ -3,9 +3,13 @@ import { redirect } from "next/navigation";
 export default async function Page({
     searchParams,
 }: {
-    searchParams: Promise<{ room?: string }>;
+    searchParams: Promise<{ room?: string; invite?: string }>;
 }) {
     const params = await searchParams;
-    const room = params?.room;
-    redirect(room ? `/video-meet/lobby?room=${encodeURIComponent(room)}` : "/video-meet/lobby");
+    const query = new URLSearchParams();
+    if (params.room)
+        query.set("room", params.room);
+    if (params.invite)
+        query.set("invite", params.invite);
+    redirect(`/video-meet/lobby?${query}`);
 }

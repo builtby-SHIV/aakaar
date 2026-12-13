@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { auth } from "../auth";
+import { safeCallbackUrl } from "../../lib/callback-url";
 import { Logo } from "../../components/Logo";
 import { LogIn } from "../../components/LogIn";
 import { ArrowLeft, CheckCircle2, Radio, Video, SlidersHorizontal } from "lucide-react";
@@ -11,10 +12,15 @@ export const metadata: Metadata = {
     description: "Sign in to access your Aakaar Studio workspace and recorded episodes.",
 };
 
-export default async function LoginPage() {
+export default async function LoginPage({
+    searchParams,
+}: {
+    searchParams: Promise<{ callbackUrl?: string | string[] }>;
+}) {
+    const callbackUrl = safeCallbackUrl((await searchParams).callbackUrl);
     const session = await auth();
     if (session?.user) {
-        redirect("/dashboard");
+        redirect(callbackUrl);
     }
 
     return (
@@ -89,6 +95,7 @@ export default async function LoginPage() {
                             {/* Sign In Component */}
                             <div className="pt-2">
                                 <LogIn
+                                    callbackUrl={callbackUrl}
                                     variant="button"
                                     className="w-full"
                                     label="Continue with Google"

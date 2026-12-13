@@ -14,23 +14,24 @@ export const authConfig = NextAuth({
         GoogleProvider({
             clientId: process.env.GOOGLE_CLIENT_ID as string,
             clientSecret: process.env.GOOGLE_CLIENT_SECRET as string,
-            authorization: {
-                params: {
-                    prompt: "consent",
-                    access_type: "offline",
-                    response_type: "code"
-                }
-            }
         }),
     ],
     callbacks: {
         // When using an adapter, the callback receives 'user' instead of 'token'
+        // Whatever this returns is readable by browser code. `session` also holds the secret
+        // session token, so return only the fields the app needs.
         async session({ session, user }) {
-            if (session.user)
-                session.user.id = user.id
-            return session
-            },
+            return {
+                expires: session.expires,
+                user: {
+                    id: user.id,
+                    name: user.name,
+                    email: user.email,
+                    image: user.image,
+                },
+            };
         },
+    },
     pages: {
         signIn: "/login",
     },

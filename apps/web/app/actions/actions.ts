@@ -1,12 +1,12 @@
 'use server';
 
-import { getRedisConnection } from "../../lib/redis";
 import { signIn, signOut } from "../auth";
+import { safeCallbackUrl } from "../../lib/callback-url";
 
 export async function googleLogIn (formData: FormData) {
     const action = formData.get('action');
-    if (typeof action === 'string')
-        await signIn(action, {redirectTo: '/dashboard'});
+    if (action === 'google')
+        await signIn('google', {redirectTo: safeCallbackUrl(formData.get('callbackUrl'))});
 }
 
 export async function googleLogOut (formData: FormData) {
@@ -14,8 +14,3 @@ export async function googleLogOut (formData: FormData) {
     if (typeof action === 'string')
         await signOut({redirectTo: '/'});
 }
-
-// export async function addToRedisStream (videoId: number) {
-//     const client = await getRedisConnection();
-//     client.xAdd('videos', '*', { videoId: videoId.toString() });
-// }

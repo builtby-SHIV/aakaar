@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { DashboardView } from "../../components/dashboard";
-import { auth } from "../auth";
-import { redirect } from "next/navigation";
+import { requireUser } from "../../lib/require-user";
 
 export const metadata: Metadata = {
     title: "Studio Workspace | Aakaar",
@@ -9,11 +8,9 @@ export const metadata: Metadata = {
 };
 
 export default async function DashboardPage() {
-    const session = await auth();
-    if (!session?.user) 
-        redirect("/login");
+    const user = await requireUser("/dashboard");
     return (
         <DashboardView
-            userName={session?.user?.name ?? "Alex"}
+            userName={user.name ?? "Alex"}
         />)
 }

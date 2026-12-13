@@ -18,7 +18,7 @@ A local podcast recording platform for creators paired with an in-browser lightw
 ```tree
 ├── apps/
 │   ├── web/           # Next.js frontend (Studio UI, PreJoin lobby, Video Editor)
-│   └── http-server/   # Express + tRPC backend (LiveKit token generation & session management)
+│   └── video-worker/  # Joins recorded chunks into one video (RabbitMQ + ffmpeg)
 ├── packages/
 │   ├── api/           # Shared tRPC routers and API contracts
 │   ├── ui/            # Shared React UI components
@@ -59,6 +59,19 @@ NEXT_PUBLIC_LIVEKIT_URL=wss://your-livekit-url.livekit.cloud
 bun dev
 ```
 
-This starts:
-- **Web App**: [http://localhost:3000](http://localhost:3000)
-- **HTTP/tRPC Server**: [http://localhost:3001](http://localhost:3001) (or configured `PORT`)
+This starts the **Web App** at [http://localhost:3000](http://localhost:3000).
+
+### 4. Run the Video Worker
+
+Needs [ffmpeg](https://ffmpeg.org/) on your `PATH` and a RabbitMQ server:
+
+- **Hosted:** create a free *RabbitMQ* instance (Little Lemur) on [CloudAMQP](https://www.cloudamqp.com/plans/) and copy its AMQP URL. Don't pick LavinMQ, which is a different broker.
+- **Or on Windows:** run `choco install rabbitmq` in an administrator terminal. It runs as a service at `amqp://guest:guest@localhost:5672`.
+
+Copy `apps/video-worker/.env.example` to `apps/video-worker/.env` and fill it in. Add the same `RABBITMQ_URL` to `apps/web/.env`, then:
+
+```bash
+bun run worker
+```
+
+See [apps/video-worker/README.md](apps/video-worker/README.md) for how it works and how to deploy it.

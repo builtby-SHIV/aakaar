@@ -1,7 +1,10 @@
 "use client";
 
 import React, { useState } from "react";
+import { useQuery } from "@tanstack/react-query";
 import { X, Copy, Check,  Radio } from "lucide-react";
+import { useTRPC } from "../trpc/client";
+import { handleTRPCError } from "../lib/handle-error";
 
 interface ShareModalProps {
   isOpen: boolean;
@@ -11,7 +14,23 @@ interface ShareModalProps {
 
 export function ShareModal({ isOpen, onClose, roomId = "ep-14-live" }: ShareModalProps) {
   const [copied, setCopied] = useState(false);
-  const shareUrl = typeof window !== "undefined" ? `${window.location.origin}/video-meet/lobby?room=${roomId}` : `https://aakaar.studio/video-meet/lobby?room=${roomId}`;
+  const trpc = useTRPC();
+  const projectId = Number(roomId);
+  const isProject = Number.isInteger(projectId) && projectId > 0;
+  const inviteQuery = useQuery({
+    ...trpc.project.getInviteCode.queryOptions({ projectId }),
+    enabled: isOpen && isProject,
+  });
+  const invite = inviteQuery.data?.invite;
+  // Without the invite code, guests can't get in.
+  const shareUrl = invite
+    ? `${window.location.origin}/video-meet/lobby?${new URLSearchParams({ room: String(projectId), invite })}`
+    : "";
+  const placeholder = !isProject
+    ? "Only saved projects can be shared"
+    : inviteQuery.error
+      ? handleTRPCError(inviteQuery.error).message
+      : "Creating link…";
 
   if (!isOpen) return null;
 
@@ -46,11 +65,13 @@ export function ShareModal({ isOpen, onClose, roomId = "ep-14-live" }: ShareModa
               type="text"
               readOnly
               value={shareUrl}
+              placeholder={placeholder}
               className="w-full text-xs font-label p-2 bg-background border border-border rounded text-foreground select-all outline-none"
             />
             <button
               onClick={handleCopy}
-              className="px-3.5 py-2 bg-primary hover:bg-primary-hover text-white rounded-full text-xs font-medium transition-all flex items-center gap-1.5 shrink-0"
+              disabled={!shareUrl}
+              className="disabled:opacity-50 disabled:cursor-not-allowed px-3.5 py-2 bg-primary hover:bg-primary-hover text-white rounded-full text-xs font-medium transition-all flex items-center gap-1.5 shrink-0"
             >
               {copied ? <Check className="w-3.5 h-3.5 text-white" /> : <Copy className="w-3.5 h-3.5" />}
               <span>{copied ? "Copied" : "Copy"}</span>

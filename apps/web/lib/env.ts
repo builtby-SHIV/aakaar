@@ -12,7 +12,8 @@ const EnvSchema = z.object({
     ACCESS_KEY_ID: z.string().nonempty(),
     SECRET_ACCESS_KEY: z.string().nonempty(),
     S3_API: z.url().nonempty(),
-    REDIS_URL: z.url().nonempty(),
+    // Optional: without it, recordings wait for the video worker's next sweep.
+    RABBITMQ_URL: z.url().optional(),
     NODE_ENV: z.enum(["development", "production"])
 });
 

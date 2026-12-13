@@ -1,6 +1,5 @@
-import { redirect } from "next/navigation";
 import { EditorView } from "../../../components/editor";
-import { auth } from "../../auth";
+import { requireProjectPage } from "../../../lib/require-user";
 
 export default async function EditorPage({
     params,
@@ -9,7 +8,6 @@ export default async function EditorPage({
 }) {
     const resolvedParams = await params;
     const projectId = resolvedParams?.id || "ep-14";
-    const session = await auth();
-    if (!session?.user) redirect("/login");
+    await requireProjectPage(projectId, `/editor/${projectId}`);
     return <EditorView projectId={projectId} />;
 }

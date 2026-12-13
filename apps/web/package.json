@@ -34,10 +34,10 @@
         "lucide-react": "^1.31.0",
         "next": "16.3.0",
         "next-auth": "^5.0.0-beta.32",
+        "rabbitmq-client": "^5.2.0",
         "react": "^19.2.0",
         "react-dom": "^19.2.0",
         "react-hook-form": "^7.85.0",
-        "redis": "^6.2.1",
         "server-only": "^0.0.1",
         "zod": "^4.5.4",
         "zustand": "^5.0.15"

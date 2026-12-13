@@ -53,8 +53,15 @@ export const ProjectListItem: React.FC<ProjectListItemProps> = ({ project }) => 
         {/* Direct Actions */}
         <div className="flex items-center gap-2">
           <Link
-            href={`/editor/${project.id}`}
+            href={`/projects/${project.id}`}
             className="px-3 py-1.5 text-xs font-label bg-surface border border-border hover:border-primary rounded-full text-foreground transition-all"
+          >
+            Recordings
+          </Link>
+
+          <Link
+            href={`/editor/${project.id}`}
+            className="hidden sm:inline-flex px-3 py-1.5 text-xs font-label bg-surface border border-border hover:border-primary rounded-full text-foreground transition-all"
           >
             Edit
           </Link>

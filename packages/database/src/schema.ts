@@ -100,14 +100,23 @@ export const videos = pgTable("videos", {
         "stitching" | 
         "done" | 
         "incomplete" | 
+        "failed" | 
         "none"
         >()
         .notNull()
         .default("none"),
     expectedChunks: integer("expected_chunks"),
+    // Set by the worker that owns the job. Its writes only count while this token matches.
+    claimToken: text("claim_token"),
+    heartbeatAt: timestamp("heartbeat_at", { mode: "date", withTimezone: true }),
+    attempts: integer("attempts").notNull().default(0),
+    // When the sweeper may (re)publish this job. Null means now.
+    publishAfter: timestamp("publish_after", { mode: "date", withTimezone: true }),
+    lastError: text("last_error"),
     createdAt: timestamp("created_at", { mode: "date" }).notNull().defaultNow(),
 }, (table) => [
         uniqueIndex("video_name_idx").on(table.name, table.projectId),
+        index("video_status_idx").on(table.status),
 ]);
 
 export const videoChunks = pgTable("video_chunks", {
