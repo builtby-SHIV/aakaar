@@ -16,7 +16,6 @@ const stitchQueueOptions = {
         ...quorum,
         "x-dead-letter-exchange": DEAD_EXCHANGE,
         "x-delivery-limit": 20,
-        // RabbitMQ takes back a job that isn't acknowledged in 30 minutes. Ours can run longer.
         "x-consumer-timeout": (ENV.MAX_JOB_SECONDS + 600) * 1000,
     },
 };
@@ -31,7 +30,6 @@ export function connectBroker() {
     rabbit.on("error", (error) => console.error("[rabbitmq]", error.message));
     rabbit.on("connection", () => console.log("[rabbitmq] connected"));
 
-    // With confirms on, send() only resolves once RabbitMQ has stored the message.
     const publisher = rabbit.createPublisher({ confirm: true, maxAttempts: 2 });
 
     return {
@@ -43,7 +41,6 @@ export function connectBroker() {
             await rabbit.queueDeclare(stitchQueueOptions);
             await rabbit.queueBind({ queue: STITCH_QUEUE, exchange: EXCHANGE, routingKey: STITCH_KEY });
 
-            // Nobody reads the retry queues. Messages expire there and drop back into the main one.
             for (const seconds of ENV.RETRY_DELAYS_SECONDS)
                 await rabbit.queueDeclare({
                     queue: retryQueue(seconds),
