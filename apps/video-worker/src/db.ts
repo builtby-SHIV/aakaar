@@ -3,7 +3,8 @@ import { drizzle } from "drizzle-orm/node-postgres";
 import type { PgUpdateSetSource } from "drizzle-orm/pg-core";
 import { Pool } from "pg";
 import { videoChunks, videos } from "@repo/database/schema";
-import { ENV, MAX_ATTEMPTS } from "./env";
+import { ENV } from "./env";
+import { ABANDONED_MINUTES, LEASE_SECONDS, MAX_ATTEMPTS } from "./timing";
 
 // The web app's client speaks Neon's HTTP protocol. A long-running worker uses a normal pool.
 const pool = new Pool({
@@ -38,7 +39,7 @@ const isClaimable = or(
         eq(videos.status, "stitching"),
         or(
             sql`${videos.heartbeatAt} is null`,
-            sql`${videos.heartbeatAt} < now() - make_interval(secs => ${ENV.LEASE_SECONDS})`,
+            sql`${videos.heartbeatAt} < now() - make_interval(secs => ${LEASE_SECONDS})`,
         ),
     ),
 );
@@ -158,7 +159,7 @@ export async function undoTake(videoId: number) {
  * while, stitch what is there. created_at and uploaded_at have no time zone, hence localtimestamp.
  */
 export async function closeAbandonedRecordings(): Promise<number[]> {
-    const cutoff = sql`localtimestamp - make_interval(mins => ${ENV.ABANDONED_MINUTES})`;
+    const cutoff = sql`localtimestamp - make_interval(mins => ${ABANDONED_MINUTES})`;
     const chunks = sql`from ${videoChunks} where ${videoChunks.videoId} = ${videos.id}`;
     const rows = await db
         .update(videos)

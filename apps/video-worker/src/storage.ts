@@ -4,6 +4,7 @@ import { GetObjectCommand, S3Client, paginateListObjectsV2 } from "@aws-sdk/clie
 import { Upload } from "@aws-sdk/lib-storage";
 import type { Claim } from "./db";
 import { ENV } from "./env";
+import { STALL_SECONDS } from "./timing";
 import { PermanentError } from "./errors";
 
 const s3 = new S3Client({
@@ -11,7 +12,7 @@ const s3 = new S3Client({
     endpoint: ENV.S3_API,
     forcePathStyle: true,
     // Without these, a connection that goes silent would block the job until MAX_JOB_SECONDS.
-    requestHandler: { connectionTimeout: 10_000, socketTimeout: ENV.STALL_SECONDS * 1000 },
+    requestHandler: { connectionTimeout: 10_000, socketTimeout: STALL_SECONDS * 1000 },
     credentials: {
         accessKeyId: ENV.ACCESS_KEY_ID,
         secretAccessKey: ENV.SECRET_ACCESS_KEY,

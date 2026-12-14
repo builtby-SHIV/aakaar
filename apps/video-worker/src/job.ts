@@ -13,7 +13,14 @@ import {
     sendHeartbeat,
     type Claim,
 } from "./db";
-import { ENV, MAX_ATTEMPTS } from "./env";
+import { ENV } from "./env";
+import {
+    HEARTBEAT_SECONDS,
+    LEASE_SECONDS,
+    MAX_ATTEMPTS,
+    RETRY_DELAYS_SECONDS,
+    STALL_SECONDS,
+} from "./timing";
 import { LostClaimError, PermanentError, ShutdownError } from "./errors";
 import { pickContainer, stitch } from "./ffmpeg";
 import { finalKey, findChunks, readChunks, uploadFile } from "./storage";
@@ -28,7 +35,7 @@ function startHeartbeat(claim: Claim, abort: (reason: Error) => void) {
     let lastBeat = Date.now();
     let sending = false;
     const timer = setInterval(async () => {
-        if (Date.now() - lastBeat > ENV.LEASE_SECONDS * 1000)
+        if (Date.now() - lastBeat > LEASE_SECONDS * 1000)
             return abort(new LostClaimError("No heartbeat reached the database in time"));
         if (sending)
             return;
@@ -44,13 +51,13 @@ function startHeartbeat(claim: Claim, abort: (reason: Error) => void) {
         } finally {
             sending = false;
         }
-    }, ENV.HEARTBEAT_SECONDS * 1000);
+    }, HEARTBEAT_SECONDS * 1000);
     return () => clearInterval(timer);
 }
 
 async function stitchVideo(claim: Claim, signal: AbortSignal) {
     const chunks = await findChunks(claim, signal);
-    const probeSignal = AbortSignal.any([signal, AbortSignal.timeout(ENV.STALL_SECONDS * 1000)]);
+    const probeSignal = AbortSignal.any([signal, AbortSignal.timeout(STALL_SECONDS * 1000)]);
     const container = await pickContainer(readChunks(chunks.slice(0, 1), probeSignal), probeSignal);
     const directory = await mkdtemp(join(tmpdir(), `stitch-${claim.videoId}-`));
     try {
@@ -111,7 +118,7 @@ export async function handleStitchJob(
     }
     if (outcome.result === "busy") {
         // Another worker is on it, or just died and its heartbeat isn't stale yet. Look again later.
-        const delay = ENV.RETRY_DELAYS_SECONDS[0]!;
+        const delay = RETRY_DELAYS_SECONDS[0]!;
         console.log(`[video ${videoId}] is being worked on, checking again in ${delay}s`);
         await broker.publishRetry({ videoId }, delay).catch((error) =>
             console.error(`[video ${videoId}] could not queue the check:`, message(error)),
@@ -172,7 +179,7 @@ async function handleFailure(claim: Claim, error: unknown, broker: Broker): Prom
         return ConsumerStatus.NACK;
     }
 
-    const delay = ENV.RETRY_DELAYS_SECONDS[attempt - 1];
+    const delay = RETRY_DELAYS_SECONDS[attempt - 1];
     if (error instanceof PermanentError || delay === undefined) {
         const status = error instanceof PermanentError ? error.status : "failed";
         console.error(`[video ${videoId}] ${status}: ${reason}`);

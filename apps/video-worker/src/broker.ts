@@ -1,6 +1,7 @@
 import { Connection, type Consumer, type ConsumerHandler } from "rabbitmq-client";
 import { MEDIA_EXCHANGE as EXCHANGE, STITCH_KEY, type StitchJob } from "@repo/lib/queue";
 import { ENV } from "./env";
+import { RETRY_DELAYS_SECONDS } from "./timing";
 
 const DEAD_EXCHANGE = "media.dead";
 export const DEAD_QUEUE = "q.media.dead";
@@ -44,7 +45,7 @@ export function connectBroker() {
             await rabbit.queueBind({ queue: STITCH_QUEUE, exchange: EXCHANGE, routingKey: STITCH_KEY });
 
             // Nobody reads the retry queues. Messages expire there and drop back into the main one.
-            for (const seconds of ENV.RETRY_DELAYS_SECONDS)
+            for (const seconds of RETRY_DELAYS_SECONDS)
                 await rabbit.queueDeclare({
                     queue: retryQueue(seconds),
                     durable: true,

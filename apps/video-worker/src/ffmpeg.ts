@@ -2,7 +2,7 @@ import { spawn } from "node:child_process";
 import { stat } from "node:fs/promises";
 import { Readable } from "node:stream";
 import { pipeline } from "node:stream/promises";
-import { ENV } from "./env";
+import { STALL_SECONDS } from "./timing";
 
 async function run(
     command: string,
@@ -107,10 +107,10 @@ export async function stitch(
         if (state !== lastState) {
             lastState = state;
             lastChange = Date.now();
-        } else if (Date.now() - lastChange > ENV.STALL_SECONDS * 1000) {
-            stalled.abort(new Error(`ffmpeg made no progress for ${ENV.STALL_SECONDS}s`));
+        } else if (Date.now() - lastChange > STALL_SECONDS * 1000) {
+            stalled.abort(new Error(`ffmpeg made no progress for ${STALL_SECONDS}s`));
         }
-    }, Math.min(5000, ENV.STALL_SECONDS * 250));
+    }, Math.min(5000, STALL_SECONDS * 250));
 
     try {
         await run(

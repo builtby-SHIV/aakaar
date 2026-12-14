@@ -44,5 +44,5 @@ Start Bun directly like this, so it receives SIGTERM and can hand its job back.
 
 - Each process runs one job at a time. Add replicas to run more.
 - It needs free disk space for the largest finished video, in the temp directory.
-- Changing `RETRY_DELAYS_SECONDS` creates new retry queues. Changing `MAX_JOB_SECONDS` changes the arguments of `q.video.stitch`, so delete that queue first. The sweeper publishes its jobs again.
+- Changing `RETRY_DELAYS_SECONDS` in `src/timing.ts` creates new retry queues. Changing `MAX_JOB_SECONDS` changes the arguments of `q.video.stitch`, so delete that queue first. The sweeper publishes its jobs again.
 - The sweeper queries Postgres every `SWEEP_SECONDS`. Neon suspends after 5 idle minutes, so keep this well above 300.
